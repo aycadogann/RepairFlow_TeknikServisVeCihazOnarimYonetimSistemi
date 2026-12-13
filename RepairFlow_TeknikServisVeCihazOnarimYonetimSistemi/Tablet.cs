@@ -10,10 +10,10 @@ public class Tablet : Cihaz
 
     public override decimal OnarımUcretiHesapla()
     {
-        int temelIscilik = 250;
-        int dokunmatikOnarimi = 1200;
-        int sarjsoketiOnarimi = 500;
-        int toplam = temelIscilik + dokunmatikOnarimi + sarjsoketiOnarimi + (int)this.ParcaMaliyeti;
+        decimal temelIscilik = 250;
+        decimal dokunmatikOnarimi = 1200;
+        decimal sarjsoketiOnarimi = 500;
+        decimal toplam = temelIscilik + dokunmatikOnarimi + sarjsoketiOnarimi + this.ParcaMaliyeti;
         return toplam;
     }
 
