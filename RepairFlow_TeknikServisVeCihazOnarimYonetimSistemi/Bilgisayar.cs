@@ -14,10 +14,10 @@ public class Bilgisayar : Cihaz
 
     public override decimal OnarımUcretiHesapla()
     {
-        int temelIscilik = 600;
-        int anakartOnarimi = 2500;
-        int depolamaBirimiOnarimi = 500;
-        int toplam = temelIscilik + anakartOnarimi + depolamaBirimiOnarimi + (int)this.ParcaMaliyeti;
+        decimal temelIscilik = 600;
+        decimal anakartOnarimi = 2500;
+        decimal depolamaBirimiOnarimi = 500;
+        decimal toplam = temelIscilik + anakartOnarimi + depolamaBirimiOnarimi + this.ParcaMaliyeti;
         return toplam;
     }
 
