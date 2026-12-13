@@ -14,11 +14,20 @@ public class Telefon : Cihaz
 
     public override decimal OnarımUcretiHesapla()
     {
+        decimal toplam;
         decimal temelIscilik = 300;
         decimal ekranOnarimi = 1500;
         decimal bataryaOnarimi = 800;
-        decimal toplam = temelIscilik + ekranOnarimi + bataryaOnarimi + this.ParcaMaliyeti;
-        return toplam;
+        if (GarantiKapsamindaMi)
+        {
+            toplam = ekranOnarimi + bataryaOnarimi + this.ParcaMaliyeti;
+            return toplam;
+        }
+        else
+        {
+            toplam = temelIscilik + ekranOnarimi + bataryaOnarimi + this.ParcaMaliyeti;
+            return toplam;
+        }
     }
 
     public override int TahminiOnarimSuresi()
