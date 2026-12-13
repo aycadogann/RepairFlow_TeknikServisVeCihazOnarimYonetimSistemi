@@ -1,5 +1,6 @@
 ﻿
 string secim;
+
 do
 {
     Console.WriteLine(new string('=',40));
