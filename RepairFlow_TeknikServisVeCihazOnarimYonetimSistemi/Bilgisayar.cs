@@ -14,7 +14,11 @@ public class Bilgisayar : Cihaz
 
     public override decimal OnarımUcretiHesapla()
     {
-        throw new NotImplementedException();
+        int temelIscilik = 600;
+        int anakartOnarimi = 2500;
+        int depolamaBirimiOnarimi = 500;
+        int toplam = temelIscilik + anakartOnarimi + depolamaBirimiOnarimi + (int)this.ParcaMaliyeti;
+        return toplam;
     }
 
     public override int TahminiOnarimSuresi()
