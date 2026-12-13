@@ -14,7 +14,11 @@ public class Telefon : Cihaz
 
     public override decimal OnarımUcretiHesapla()
     {
-        throw new NotImplementedException();
+        decimal temelIscilik = 300;
+        decimal ekranOnarimi = 1500;
+        decimal bataryaOnarimi = 800;
+        decimal toplam = temelIscilik + ekranOnarimi + bataryaOnarimi + this.ParcaMaliyeti;
+        return toplam;
     }
 
     public override int TahminiOnarimSuresi()
