@@ -43,7 +43,7 @@ public abstract class Cihaz:IOnarilabilir
     public DateTime? KayitTarihi = DateTime.Now;
     public bool GarantiKapsamindaMi { get; set; }
 
-    public abstract decimal OnarımUcretiHesapla();
+    public abstract decimal OnarimUcretiHesapla();
     public abstract bool OnarilabilirMi();
     public abstract int TahminiOnarimSuresi();
     public bool DurumGuncelle()

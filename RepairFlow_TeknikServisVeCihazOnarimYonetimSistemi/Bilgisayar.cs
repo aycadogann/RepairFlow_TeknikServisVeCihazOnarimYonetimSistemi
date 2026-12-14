@@ -12,7 +12,7 @@ public class Bilgisayar : Cihaz
        return true;
     }
 
-    public override decimal OnarımUcretiHesapla()
+    public override decimal OnarimUcretiHesapla()
     {
         decimal toplam = 0;
         decimal temelIscilik = 600;

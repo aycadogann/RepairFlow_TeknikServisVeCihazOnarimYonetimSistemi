@@ -12,7 +12,7 @@ public class Telefon : Cihaz
         return true;
     }
 
-    public override decimal OnarımUcretiHesapla()
+    public override decimal OnarimUcretiHesapla()
     {
         decimal toplam;
         decimal temelIscilik = 300;

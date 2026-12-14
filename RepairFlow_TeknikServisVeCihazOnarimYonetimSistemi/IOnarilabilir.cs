@@ -2,7 +2,7 @@
 
 public interface IOnarilabilir
 {
-    decimal OnarımUcretiHesapla();
+    decimal OnarimUcretiHesapla();
     bool OnarilabilirMi();
     int TahminiOnarimSuresi();
 }
