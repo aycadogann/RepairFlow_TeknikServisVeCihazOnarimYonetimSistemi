@@ -17,7 +17,7 @@ public class Bilgisayar : Cihaz
         decimal toplam = 0;
         decimal temelIscilik = 600;
         decimal anakartOnarimi = 2500;
-        decimal depolamaBirimiOnarimi = 500;
+        decimal depolamaBirimiOnarimi = 1000;
         if (GarantiKapsamindaMi)
         {
             toplam = anakartOnarimi + depolamaBirimiOnarimi + this.ParcaMaliyeti;

@@ -40,6 +40,7 @@ public abstract class Cihaz:IOnarilabilir
         }
     }
     public CihazDurumu Durum { get; set; }
+    
     public DateTime? KayitTarihi = DateTime.Now;
     public bool GarantiKapsamindaMi { get; set; }
 

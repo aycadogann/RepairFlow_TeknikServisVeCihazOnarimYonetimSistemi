@@ -27,9 +27,9 @@ do
     Console.WriteLine("9. Cihazı başka teknisyene aktar");
     Console.WriteLine("10. Cihazı müşteriye teslim et");
     Console.WriteLine("11. Onarılmayan cihazları listele");
-    Console.WriteLine("12. Onarılmayan cihazları listele");
-    Console.WriteLine("13. Cihaz sorgula");
-    Console.WriteLine("14. Müşteri bilgilerini görüntüle");
+    Console.WriteLine("12. Cihaz sorgula");
+    Console.WriteLine("13. Müşteri bilgilerini görüntüle");
+    Console.WriteLine("14. Teknisyen bilgilerini görüntüle");
     Console.WriteLine("15. Tüm cihazları listele");
     Console.WriteLine("16. İstatistik ve raporlar");
     Console.WriteLine("\n\n0. Çıkış");
