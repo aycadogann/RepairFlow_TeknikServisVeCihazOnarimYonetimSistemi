@@ -1,5 +1,15 @@
-﻿
+﻿using RepairFlow;
+
 string secim;
+
+List<Musteri> musteriler=new List<Musteri>();
+List<Cihaz> cihazlar=new List<Cihaz>();
+List<Teknisyen> teknisyenler=new List<Teknisyen>();
+Dictionary<string,Cihaz> cihazBul=new Dictionary<string, Cihaz>();
+Dictionary<string,Teknisyen> teknisyenBul=new Dictionary<string, Teknisyen>();
+Queue<Cihaz> cihazKuyruk=new Queue<Cihaz>();
+Stack<Cihaz> cihazYigin=new Stack<Cihaz>();
+
 
 do
 {
