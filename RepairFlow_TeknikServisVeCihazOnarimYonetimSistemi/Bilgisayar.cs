@@ -2,9 +2,11 @@
 
 public class Bilgisayar : Cihaz
 {
+    public bool AnakartArizaliMi {  get; set; }
+    public bool DepolamaBirimiArizaliMi { get; set; }
     public override bool OnarilabilirMi()
     {
-       if(this.ArizaSeviyesi==5 && this.AnakartArizaliMi())
+       if(this.ArizaSeviyesi==5 && AnakartArizaliMi)
         {
             Console.WriteLine("Arıza seviyesi 5 olan ve anakart arızası bulunan cihazlar onarılamaz.");
             return false;
@@ -18,29 +20,24 @@ public class Bilgisayar : Cihaz
         decimal temelIscilik = 600;
         decimal anakartOnarimi = 2500;
         decimal depolamaBirimiOnarimi = 1000;
-        if (GarantiKapsamindaMi)
+        if (!GarantiKapsamindaMi)
         {
-            toplam = anakartOnarimi + depolamaBirimiOnarimi + this.ParcaMaliyeti;
-            return toplam;
+            toplam += temelIscilik;
         }
-        else
+        if (AnakartArizaliMi)
         {
-            toplam = temelIscilik + anakartOnarimi + depolamaBirimiOnarimi + this.ParcaMaliyeti;
-            return toplam;
+            toplam += anakartOnarimi;
         }
+        if(DepolamaBirimiArizaliMi)
+        {
+            toplam += depolamaBirimiOnarimi;
+        }
+        toplam += ParcaMaliyeti;
+        return toplam;
     }
 
     public override int TahminiOnarimSuresi()
     {
         return  this.ArizaSeviyesi*2;
-    }
-
-    public bool AnakartArizaliMi()
-    {
-        return true; //İçi dolacak
-    }
-    public bool DepolamaBirimiArizaliMi()
-    {
-        return true; //İçi dolacak
     }
 }
