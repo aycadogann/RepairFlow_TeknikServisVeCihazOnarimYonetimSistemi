@@ -2,13 +2,15 @@
 
 public class Musteri
 {
-    private static int sayac=1000;
-    public Musteri(string adSoyad)
+    public Musteri(string musteriNo, string adSoyad)
     {
-        sayac++;
-        MusteriNumarasi = "MST-"+sayac.ToString();
+        MusteriNumarasi = musteriNo;
         AdSoyad = adSoyad;
-
+    }
+    public Musteri(string musteriNo, string adSoyad, string telefonNo, string email) : this(musteriNo, adSoyad)
+    {
+        TelefonNumarasi = telefonNo;
+        Email = email;
     }
     public string MusteriNumarasi { get; set; }
     public string AdSoyad { get; set; }
