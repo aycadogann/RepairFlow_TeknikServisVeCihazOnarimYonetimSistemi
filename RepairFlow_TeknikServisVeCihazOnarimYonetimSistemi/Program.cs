@@ -2,20 +2,20 @@
 
 string secim;
 
-List<Musteri> musteriler=new List<Musteri>();
-List<Cihaz> cihazlar=new List<Cihaz>();
-List<Teknisyen> teknisyenler=new List<Teknisyen>();
-Dictionary<string,Cihaz> cihazBul=new Dictionary<string, Cihaz>();
-Dictionary<string,Teknisyen> teknisyenBul=new Dictionary<string, Teknisyen>();
-Queue<Cihaz> cihazKuyruk=new Queue<Cihaz>();
-Stack<Cihaz> cihazYigin=new Stack<Cihaz>();
+List<Musteri> musteriler = new List<Musteri>();
+List<Cihaz> cihazlar = new List<Cihaz>();
+List<Teknisyen> teknisyenler = new List<Teknisyen>();
+Dictionary<string, Cihaz> cihazBul = new Dictionary<string, Cihaz>(StringComparer.OrdinalIgnoreCase);
+Dictionary<string, Teknisyen> teknisyenBul = new Dictionary<string, Teknisyen>(StringComparer.OrdinalIgnoreCase);
+Queue<Cihaz> cihazKuyruk = new Queue<Cihaz>();
+Stack<Cihaz> cihazYigin = new Stack<Cihaz>();
 
 
 do
 {
-    Console.WriteLine(new string('=',40));
+    Console.WriteLine(new string('=', 40));
     Console.WriteLine("     REPAIRFLOW TEKNİK SERVİS");
-    Console.WriteLine(new string('=',40));
+    Console.WriteLine(new string('=', 40));
     Console.WriteLine("\n1. Müşteri kaydet");
     Console.WriteLine("2. Teknisyen kaydet");
     Console.WriteLine("3. Arızalı cihaz kaydet");
@@ -34,14 +34,31 @@ do
     Console.WriteLine("16. İstatistik ve raporlar");
     Console.WriteLine("\n\n0. Çıkış");
     Console.Write("\n\nSeçiminiz:  ");
-    secim= Console.ReadLine() ?? "0";
+    secim = Console.ReadLine() ?? "0";
 
     switch (secim)
     {
         case "0":
             Console.WriteLine("Çıkış yapılıyor...");
             break;
-        //case "1":
+        case "1":
+            {
+                Console.Write("Müşteri numarasını giriniz: ");
+                string musteriNo = Console.ReadLine()?.Trim() ?? "";
+                Console.Write("Müşteri ad soyadını giriniz: ");
+                string adSoyad = Console.ReadLine()?.Trim() ?? "";
+                Console.Write("Telefon numarasını giriniz: ");
+                string telefonNo = Console.ReadLine()?.Trim() ?? "";
+                Console.Write("Mail adresini giriniz: ");
+                string email = Console.ReadLine()?.Trim() ?? "";
+                //Musteri musteri = new Musteri(musteriNo, adSoyad, telefonNo, email);
+                Musteri musteri = new Musteri(musteriNo, adSoyad) { TelefonNumarasi = telefonNo, Email = email };
+                if (MusteriKaydet(musteri))
+                {
+                    Console.WriteLine("Müşteri başarılı bir şekilde kaydedildi.");
+                }
+            }
+            break;
         //case "2":
         //case "3":
         //case "4":
@@ -57,10 +74,50 @@ do
         //case "14":
         //case "15":
         //case "16":
-        default: 
+        default:
             Console.WriteLine("Geçersiz seçim");
             break;
     }
 
 }
-while (secim!="0");
+while (secim != "0");
+
+bool MusteriKaydet(Musteri musteri)
+{
+    if (musteri == null)
+    {
+        Console.WriteLine("Müşteri boş olamaz");
+        return false;
+    }
+    if (string.IsNullOrWhiteSpace(musteri.MusteriNumarasi))
+    {
+        Console.WriteLine("Müşteri numarası boş olamaz");
+        return false;
+    }
+    if (string.IsNullOrWhiteSpace(musteri.AdSoyad))
+    {
+        Console.WriteLine("Müşteri adı soyadı boş olamaz");
+        return false;
+    }
+    if (string.IsNullOrWhiteSpace(musteri.TelefonNumarasi))
+    {
+        Console.WriteLine("Telefon numarası boş olamaz");
+        return false;
+    }
+    if (string.IsNullOrWhiteSpace(musteri.Email))
+    {
+        Console.WriteLine("Mail adresi boş olamaz");
+        return false;
+    }
+    foreach (var item in musteriler)
+    {
+        //if (string.Equals(item.MusteriNumarasi, musteri.MusteriNumarasi, StringComparison.OrdinalIgnoreCase))
+        if (item.MusteriNumarasi.ToUpper() == musteri.MusteriNumarasi.ToUpper())
+        {
+            Console.WriteLine("Müşteri zaten kayıtlı");
+            return false;
+        }
+    }
+    musteriler.Add(musteri);
+    return true;
+}
