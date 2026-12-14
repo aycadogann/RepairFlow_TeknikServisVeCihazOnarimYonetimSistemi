@@ -2,9 +2,11 @@
 
 public class Telefon : Cihaz
 {
+    public bool EkranHasarliMi { get; set; }
+    public bool BataryaHasarliMi { get; set; }
     public override bool OnarilabilirMi()
     {
-        if(this.ArizaSeviyesi==5)
+        if (this.ArizaSeviyesi == 5)
         {
             Console.WriteLine("Arıza seviyesi 5 olan cihazlar onarılamaz");
             return false;
@@ -14,33 +16,20 @@ public class Telefon : Cihaz
 
     public override decimal OnarimUcretiHesapla()
     {
-        decimal toplam;
+        decimal toplam = 0m;
         decimal temelIscilik = 300;
         decimal ekranOnarimi = 1500;
         decimal bataryaOnarimi = 800;
-        if (GarantiKapsamindaMi)
-        {
-            toplam = ekranOnarimi + bataryaOnarimi + this.ParcaMaliyeti;
-            return toplam;
-        }
-        else
-        {
-            toplam = temelIscilik + ekranOnarimi + bataryaOnarimi + this.ParcaMaliyeti;
-            return toplam;
-        }
-    }
 
-    public override int TahminiOnarimSuresi()
-    {
-        return this.ArizaSeviyesi;
-    }
+        if (!GarantiKapsamindaMi)
+            toplam += temelIscilik;
+        if (EkranHasarliMi)
+            toplam += ekranOnarimi;
+        if (BataryaHasarliMi)
+            toplam += bataryaOnarimi;
+        toplam += ParcaMaliyeti;
 
-    public bool EkranHasarliMi()
-    {
-        return true; //içi dolacak
-    }
-    public bool BataryaHasarliMi()
-    {
-        return true; //içi dolacak
+        return toplam;
+
     }
 }
