@@ -1,6 +1,6 @@
 ﻿namespace RepairFlow;
 
-public interface IOnarılabilir
+public interface IOnarilabilir
 {
     decimal OnarımUcretiHesapla();
     bool OnarilabilirMi();

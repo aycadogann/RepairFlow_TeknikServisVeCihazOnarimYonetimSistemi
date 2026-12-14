@@ -1,6 +1,6 @@
 ﻿namespace RepairFlow;
 
-public abstract class Cihaz
+public abstract class Cihaz:IOnarilabilir
 {
     private static int sayac = 1000;
     protected Cihaz()
