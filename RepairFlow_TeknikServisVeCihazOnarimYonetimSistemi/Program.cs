@@ -45,12 +45,32 @@ do
             {
                 Console.Write("Müşteri numarasını giriniz: ");
                 string musteriNo = Console.ReadLine()?.Trim() ?? "";
+                if (string.IsNullOrWhiteSpace(musteriNo))
+                {
+                    Console.WriteLine("Müşteri numarası boş olamaz");
+                    break;
+                }
                 Console.Write("Müşteri ad soyadını giriniz: ");
                 string adSoyad = Console.ReadLine()?.Trim() ?? "";
+                if (string.IsNullOrWhiteSpace(adSoyad))
+                {
+                    Console.WriteLine("Müşteri adı soyadı boş olamaz");
+                    break;
+                }
                 Console.Write("Telefon numarasını giriniz: ");
                 string telefonNo = Console.ReadLine()?.Trim() ?? "";
+                if (string.IsNullOrWhiteSpace(telefonNo))
+                {
+                    Console.WriteLine("Telefon numarası boş olamaz");
+                    break;
+                }
                 Console.Write("Mail adresini giriniz: ");
                 string email = Console.ReadLine()?.Trim() ?? "";
+                if (string.IsNullOrWhiteSpace(email))
+                {
+                    Console.WriteLine("Mail adresi boş olamaz");
+                    break;
+                }
                 //Musteri musteri = new Musteri(musteriNo, adSoyad, telefonNo, email);
                 Musteri musteri = new Musteri(musteriNo, adSoyad) { TelefonNumarasi = telefonNo, Email = email };
                 if (MusteriKaydet(musteri))
@@ -87,26 +107,6 @@ bool MusteriKaydet(Musteri musteri)
     if (musteri == null)
     {
         Console.WriteLine("Müşteri boş olamaz");
-        return false;
-    }
-    if (string.IsNullOrWhiteSpace(musteri.MusteriNumarasi))
-    {
-        Console.WriteLine("Müşteri numarası boş olamaz");
-        return false;
-    }
-    if (string.IsNullOrWhiteSpace(musteri.AdSoyad))
-    {
-        Console.WriteLine("Müşteri adı soyadı boş olamaz");
-        return false;
-    }
-    if (string.IsNullOrWhiteSpace(musteri.TelefonNumarasi))
-    {
-        Console.WriteLine("Telefon numarası boş olamaz");
-        return false;
-    }
-    if (string.IsNullOrWhiteSpace(musteri.Email))
-    {
-        Console.WriteLine("Mail adresi boş olamaz");
         return false;
     }
     foreach (var item in musteriler)
