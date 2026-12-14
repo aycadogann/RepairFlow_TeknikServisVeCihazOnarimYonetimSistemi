@@ -16,10 +16,10 @@ public class Bilgisayar : Cihaz
 
     public override decimal OnarimUcretiHesapla()
     {
-        decimal toplam = 0;
-        decimal temelIscilik = 600;
-        decimal anakartOnarimi = 2500;
-        decimal depolamaBirimiOnarimi = 1000;
+        decimal toplam = 0m;
+        decimal temelIscilik = 600m;
+        decimal anakartOnarimi = 2500m;
+        decimal depolamaBirimiOnarimi = 1000m;
         if (!GarantiKapsamindaMi)
         {
             toplam += temelIscilik;

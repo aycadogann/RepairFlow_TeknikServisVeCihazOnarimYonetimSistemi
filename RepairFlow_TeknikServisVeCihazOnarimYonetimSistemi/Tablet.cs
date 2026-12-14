@@ -1,6 +1,8 @@
 ﻿namespace RepairFlow;
 public class Tablet : Cihaz
 {
+    public bool DokunmatikArizaliMi { get; set; }
+    public bool SarjSoketiArizaliMi { get; set; }
     public override bool OnarilabilirMi()
     {
         if (this.ArizaSeviyesi == 4 || this.ArizaSeviyesi == 5)
@@ -10,20 +12,20 @@ public class Tablet : Cihaz
 
     public override decimal OnarimUcretiHesapla()
     {
-        decimal toplam = 0;
-        decimal temelIscilik = 250;
-        decimal dokunmatikOnarimi = 1200;
-        decimal sarjsoketiOnarimi = 500;
-        if (GarantiKapsamindaMi)
-        {
-            toplam = dokunmatikOnarimi + sarjsoketiOnarimi + this.ParcaMaliyeti;
-            return toplam;
-        }
-        else
-        {
-            toplam = temelIscilik + dokunmatikOnarimi + sarjsoketiOnarimi + this.ParcaMaliyeti;
-            return toplam;
-        }
+        decimal toplam = 0m;
+        decimal temelIscilik = 250m;
+        decimal dokunmatikOnarimi = 1200m;
+        decimal sarjsoketiOnarimi = 500m;
+        
+        if (!GarantiKapsamindaMi)
+            toplam += temelIscilik;
+        if (DokunmatikArizaliMi)
+            toplam += dokunmatikOnarimi;
+        if (SarjSoketiArizaliMi)
+            toplam += sarjsoketiOnarimi;
+        toplam += ParcaMaliyeti;
+
+        return toplam;
     }
 
     public override int TahminiOnarimSuresi()
@@ -31,13 +33,4 @@ public class Tablet : Cihaz
         return this.ArizaSeviyesi + 1;
     }
 
-    public bool DokunmatikArizaliMi()
-    {
-        return true; //İçi dolaca
-    }
-
-    public bool ŞarjSoketiArizaliMi()
-    {
-        return true; //İçi dolacak
-    }
 }
