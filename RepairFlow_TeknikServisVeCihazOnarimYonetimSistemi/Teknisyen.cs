@@ -2,14 +2,16 @@
 
 public class Teknisyen
 {
-    public Teknisyen(string teknisyenNumarasi, string adSoyad, int maksimumCihazKapasitesi)
+    public Teknisyen(string teknisyenNumarasi, string adSoyad, string uzmanlikAlani ,int maksimumCihazKapasitesi)
     {
         TeknisyenNumarasi = teknisyenNumarasi;
         AdSoyad = adSoyad;
+        UzmanlikAlani=uzmanlikAlani;
         MaksimumCihazKapasitesi = maksimumCihazKapasitesi;
     }
     public string TeknisyenNumarasi { get; set; }
     public string AdSoyad { get; set; }
+    public string UzmanlikAlani { get; set; }
     public int MaksimumCihazKapasitesi { get; set; }
     public int TamamlananOnarimSayisi { get; set; }
 

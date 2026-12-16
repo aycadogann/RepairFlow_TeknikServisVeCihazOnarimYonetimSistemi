@@ -79,7 +79,40 @@ do
                 }
             }
             break;
-        //case "2":
+        case "2":
+            {
+                Console.Write("Teknisyen numarasını giriniz: ");
+                string teknisyenNo = Console.ReadLine()?.Trim() ?? "";
+                Console.Write("Teknisyen adı soyadını giriniz: ");
+                string adSoyad = Console.ReadLine()?.Trim() ?? "";
+                Console.Write("Uzmanlık alanını giriniz (1-Bilgisayar 2-Telefon 3-Tablet): ");
+                string uzmanlikSecim = Console.ReadLine() ?? "";
+                Console.Write("Maksimum cihaz kapasitesini giriniz: ");
+                if(!int.TryParse(Console.ReadLine(),out int yeniCihazKapasite) && yeniCihazKapasite<=0)
+                {
+                    Console.WriteLine("Geçersiz kapasite girişi!");
+                    continue;
+                }
+                string uzmanlikAlani="";
+                if(uzmanlikSecim=="1")
+                    uzmanlikAlani = "Bilgisayar";
+                else if (uzmanlikSecim == "2")
+                    uzmanlikAlani = "Telefon";
+                else if (uzmanlikSecim == "3")
+                    uzmanlikAlani = "Tablet";
+                else
+                {
+                    Console.WriteLine("Geçersiz giriş");
+                    continue;
+                }
+                Teknisyen teknisyen = new Teknisyen(teknisyenNo, adSoyad, uzmanlikAlani, yeniCihazKapasite);
+                if(TeknisyenKaydet(teknisyen))
+                {
+                    Console.WriteLine("Teknisyen başarılı bir şekilde kaydedildi.");
+                }
+
+            }
+            break;
         //case "3":
         //case "4":
         //case "5":
@@ -120,4 +153,26 @@ bool MusteriKaydet(Musteri musteri)
     }
     musteriler.Add(musteri);
     return true;
+}
+
+bool TeknisyenKaydet(Teknisyen teknisyen)
+{
+    if (teknisyen == null || string.IsNullOrWhiteSpace(teknisyen.TeknisyenNumarasi))
+    {
+        Console.WriteLine("Teknisyen numarası boş olamaz");
+        return false;
+    }
+    foreach (var item in teknisyenler)
+    {
+        if(item.TeknisyenNumarasi.ToUpper()==teknisyen.TeknisyenNumarasi.ToUpper())
+        {
+            Console.WriteLine("Teknisyen zaten kayıtlı");
+            return false;
+        }
+    }
+
+    teknisyenler.Add(teknisyen);
+    teknisyenBul.Add(teknisyen.TeknisyenNumarasi, teknisyen);
+    return true;
+
 }
