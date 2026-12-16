@@ -142,7 +142,7 @@ do
                 {
                     cihaz = new Tablet();
                 }
-                else { Console.WriteLine("Geçersiz seçim"); }
+                else { Console.WriteLine("Geçersiz seçim"); continue; }
                 Console.Write("Marka giriniz: ");
                 string marka = Console.ReadLine()?.Trim() ?? "";
                 Console.Write("Model giriniz: ");
@@ -157,15 +157,28 @@ do
                     Console.WriteLine("Geçersiz seviye girişi");
                     continue;
                 }
+                //Cihaza zgü arıza bilgilerini al
                 string arizaSecim = "";
                 if(tur=="1")
                 {
                     Console.WriteLine("Anakart arızalı mı? (E/H)");
                     arizaSecim = Console.ReadLine()?.Trim() ?? "";
-                    if(arizaSecim.ToUpper()=="E")
+                    //if(arizaSecim.ToUpper()=="E")
                         //AnakartArizaliMi=true;
                 }
+                Console.Write("Parça maliyetini giriniz: ");
+                if(!decimal.TryParse(Console.ReadLine(), out decimal maliyet))
+                {
+                    Console.WriteLine("Geçersiz maliyet girişi");
+                    continue;
+                }
 
+                Console.Write("Garanti kapsamında mı? (E/H)");
+                string garanti = Console.ReadLine()?.Trim() ?? "";
+                if (garanti.ToUpper() == "E")
+                    cihaz.GarantiKapsamindaMi = true;
+                else
+                    cihaz.GarantiKapsamindaMi=false;
 
             }
             break;
@@ -216,7 +229,7 @@ bool MusteriKontrol(string musteriNo)
         return false;
     foreach (var item in musteriler)
     {
-        if (item.MusteriNumarasi.ToUpper() == musteriNo)
+        if (item.MusteriNumarasi.ToUpper() == musteriNo.ToUpper())
         {
             return true;
         }
