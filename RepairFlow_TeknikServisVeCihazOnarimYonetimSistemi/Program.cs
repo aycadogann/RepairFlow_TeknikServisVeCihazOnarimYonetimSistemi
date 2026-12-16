@@ -88,13 +88,13 @@ do
                 Console.Write("Uzmanlık alanını giriniz (1-Bilgisayar 2-Telefon 3-Tablet): ");
                 string uzmanlikSecim = Console.ReadLine() ?? "";
                 Console.Write("Maksimum cihaz kapasitesini giriniz: ");
-                if(!int.TryParse(Console.ReadLine(),out int yeniCihazKapasite) && yeniCihazKapasite<=0)
+                if (!int.TryParse(Console.ReadLine(), out int yeniCihazKapasite) && yeniCihazKapasite <= 0)
                 {
                     Console.WriteLine("Geçersiz kapasite girişi!");
                     continue;
                 }
-                string uzmanlikAlani="";
-                if(uzmanlikSecim=="1")
+                string uzmanlikAlani = "";
+                if (uzmanlikSecim == "1")
                     uzmanlikAlani = "Bilgisayar";
                 else if (uzmanlikSecim == "2")
                     uzmanlikAlani = "Telefon";
@@ -106,14 +106,69 @@ do
                     continue;
                 }
                 Teknisyen teknisyen = new Teknisyen(teknisyenNo, adSoyad, uzmanlikAlani, yeniCihazKapasite);
-                if(TeknisyenKaydet(teknisyen))
+                if (TeknisyenKaydet(teknisyen))
                 {
                     Console.WriteLine("Teknisyen başarılı bir şekilde kaydedildi.");
                 }
 
             }
             break;
-        //case "3":
+        case "3":
+            {
+                Console.Write("Müşteri numarasını giriniz: ");
+                string musteriNo = Console.ReadLine()?.Trim() ?? "";
+                if (String.IsNullOrWhiteSpace(musteriNo))
+                {
+                    Console.WriteLine("Geçersiz müşteri numarası");
+                    break;
+                }
+                if(!MusteriKontrol(musteriNo))
+                {
+                    Console.WriteLine("Müşteri sistemde kayıtlı değil");
+                    break;
+                }
+                Console.Write("Cihaz türünü giriniz (1-Bilgisayar 2-Telefon 3-Tablet): ");
+                string tur= Console.ReadLine()?.Trim() ?? "";
+                Cihaz cihaz;
+                if(tur=="1")
+                {
+                    cihaz = new Bilgisayar();
+                }
+                else if (tur == "2")
+                {
+                    cihaz = new Telefon();
+                }
+                else if (tur == "3")
+                {
+                    cihaz = new Tablet();
+                }
+                else { Console.WriteLine("Geçersiz seçim"); }
+                Console.Write("Marka giriniz: ");
+                string marka = Console.ReadLine()?.Trim() ?? "";
+                Console.Write("Model giriniz: ");
+                string model = Console.ReadLine()?.Trim() ?? "";
+                Console.Write("Seri numarası giriniz: ");
+                string seriNo = Console.ReadLine()?.Trim() ?? "";
+                Console.Write("Arıza açıklamasını giriniz: ");
+                string aciklama = Console.ReadLine()?.Trim() ?? "";
+                Console.Write("Arıza seviiyesini giriniz: (1-5)");
+                if(!int.TryParse(Console.ReadLine(), out int arizaSeviye) && arizaSeviye<0 && arizaSeviye>5)
+                {
+                    Console.WriteLine("Geçersiz seviye girişi");
+                    continue;
+                }
+                string arizaSecim = "";
+                if(tur=="1")
+                {
+                    Console.WriteLine("Anakart arızalı mı? (E/H)");
+                    arizaSecim = Console.ReadLine()?.Trim() ?? "";
+                    if(arizaSecim.ToUpper()=="E")
+                        //AnakartArizaliMi=true;
+                }
+
+
+            }
+            break;
         //case "4":
         //case "5":
         //case "6":
@@ -155,6 +210,19 @@ bool MusteriKaydet(Musteri musteri)
     return true;
 }
 
+bool MusteriKontrol(string musteriNo)
+{
+    if (String.IsNullOrWhiteSpace(musteriNo))
+        return false;
+    foreach (var item in musteriler)
+    {
+        if (item.MusteriNumarasi.ToUpper() == musteriNo)
+        {
+            return true;
+        }
+    }
+    return false;
+}
 bool TeknisyenKaydet(Teknisyen teknisyen)
 {
     if (teknisyen == null || string.IsNullOrWhiteSpace(teknisyen.TeknisyenNumarasi))
@@ -164,7 +232,7 @@ bool TeknisyenKaydet(Teknisyen teknisyen)
     }
     foreach (var item in teknisyenler)
     {
-        if(item.TeknisyenNumarasi.ToUpper()==teknisyen.TeknisyenNumarasi.ToUpper())
+        if (item.TeknisyenNumarasi.ToUpper() == teknisyen.TeknisyenNumarasi.ToUpper())
         {
             Console.WriteLine("Teknisyen zaten kayıtlı");
             return false;
