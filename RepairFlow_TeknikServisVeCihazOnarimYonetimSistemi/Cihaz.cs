@@ -7,6 +7,7 @@ public abstract class Cihaz:IOnarilabilir
     {
         sayac++;
         ServisTakipNumarasi = "SRV-" + sayac.ToString();
+        KayitTarihi=DateTime.Now;
     }
     private int arizaSeviyesi;
     private decimal parcaMaliyeti;
@@ -39,16 +40,20 @@ public abstract class Cihaz:IOnarilabilir
                 parcaMaliyeti = value;
         }
     }
-    public CihazDurumu Durum { get; set; }
+    public CihazDurumu Durum { get; private set; }
     
-    public DateTime? KayitTarihi = DateTime.Now;
+    public DateTime? KayitTarihi { get; set; }
     public bool GarantiKapsamindaMi { get; set; }
 
     public abstract decimal OnarimUcretiHesapla();
     public abstract bool OnarilabilirMi();
     public abstract int TahminiOnarimSuresi();
-    public bool DurumGuncelle()
+    public bool DurumGuncelle(CihazDurumu cihazDurumu)
     {
+        if (!OnarilabilirMi())
+        {
+            return false;
+        }
         return true; //Burası düzenlenecek
     }
     public void CihazBilgisiGoster()
@@ -56,12 +61,15 @@ public abstract class Cihaz:IOnarilabilir
         Console.WriteLine("\n===Cihaz Bilgisi===");
         Console.WriteLine($"Servis takip numarası: {this.ServisTakipNumarasi}");
         Console.WriteLine($"Seri numarası: {this.SeriNumarasi}");
+        Console.WriteLine($"Müşteri numarası: {this.MusteriNumarasi}");
+        Console.WriteLine($"Teknisyen numarası: {this.TeknisyenNumarasi}");
         Console.WriteLine($"Marka: {this.Marka}");
         Console.WriteLine($"Model: {this.Model}");
         Console.WriteLine($"Arıza açıklaması: {this.ArizaAciklamasi}");
         Console.WriteLine($"Arıza seviyesi: {this.ArizaSeviyesi}");
         Console.WriteLine($"Parça maliyeti: {this.ParcaMaliyeti}");
         Console.WriteLine($"Durumu: {this.Durum}");
+        Console.WriteLine($"Kayıt tarihi: {KayitTarihi}");
         Console.WriteLine($"Garanti kapsamında mı: {(this.GarantiKapsamindaMi ? "Evet": "Hayır")}");
     }
 
