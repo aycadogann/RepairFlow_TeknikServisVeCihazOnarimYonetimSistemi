@@ -315,6 +315,11 @@ do
                     Console.WriteLine("Cihaza teknisyen ataması daha önce yapılmıştır");
                     break;
                 }
+                if(cihaz.Durum!=CihazDurumu.Incelendi)
+                {
+                    Console.WriteLine("İncelenmeyen cihazlara atama yapılamaz");
+                    break;
+                }
                 if (cihaz is Bilgisayar bilgisayar)
                 {
                     if(!teknisyen.UzmanlikAlani.Equals("Bilgisayar",StringComparison.OrdinalIgnoreCase))
@@ -339,7 +344,7 @@ do
                         break;
                     }
                 }
-                teknisyen?.AktifCihazlar.Add(cihaz);
+                teknisyen.AktifCihazlar.Add(cihaz);
                 cihaz.TeknisyenNumarasi = teknisyenNo;
                 cihaz.DurumGuncelle(CihazDurumu.Onarimda);
                 cihazYigin.Push(cihaz);
