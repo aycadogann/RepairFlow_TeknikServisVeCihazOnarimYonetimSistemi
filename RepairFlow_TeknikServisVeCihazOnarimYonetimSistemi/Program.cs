@@ -246,7 +246,15 @@ do
             break;
         case "4":
             {
-
+                if(cihazKuyruk.Count==0)
+                {
+                    Console.WriteLine("İncelenecek cihaz yok");
+                    continue;
+                }
+                foreach (var item in cihazKuyruk)
+                {
+                    item.CihazBilgisiGoster();
+                }
             }
             break;
         //case "5":
