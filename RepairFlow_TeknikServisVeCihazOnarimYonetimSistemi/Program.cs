@@ -142,47 +142,113 @@ do
                 {
                     cihaz = new Tablet();
                 }
-                else { Console.WriteLine("Geçersiz seçim"); continue; }
+                else { Console.WriteLine("Geçersiz seçim"); break; }
                 Console.Write("Marka giriniz: ");
                 string marka = Console.ReadLine()?.Trim() ?? "";
+                if (String.IsNullOrWhiteSpace(marka))
+                {
+                    Console.WriteLine("Marka boş olamaz");
+                    break;
+                }
                 Console.Write("Model giriniz: ");
                 string model = Console.ReadLine()?.Trim() ?? "";
+                if (String.IsNullOrWhiteSpace(model))
+                {
+                    Console.WriteLine("Model boş olamaz");
+                    break;
+                }
                 Console.Write("Seri numarası giriniz: ");
                 string seriNo = Console.ReadLine()?.Trim() ?? "";
+                if (String.IsNullOrWhiteSpace(seriNo))
+                {
+                    Console.WriteLine("Seri numarası boş olamaz");
+                    break;
+                }
                 Console.Write("Arıza açıklamasını giriniz: ");
                 string aciklama = Console.ReadLine()?.Trim() ?? "";
-                Console.Write("Arıza seviiyesini giriniz: (1-5)");
-                if(!int.TryParse(Console.ReadLine(), out int arizaSeviye) && arizaSeviye<0 && arizaSeviye>5)
+                if (String.IsNullOrWhiteSpace(aciklama))
+                {
+                    Console.WriteLine("Açıklama boş olamaz");
+                    break;
+                }
+                Console.Write("Arıza seviyesini giriniz: (1-5)");
+                if(!int.TryParse(Console.ReadLine(), out int arizaSeviye) || arizaSeviye<1 || arizaSeviye>5)
                 {
                     Console.WriteLine("Geçersiz seviye girişi");
                     continue;
                 }
-                //Cihaza zgü arıza bilgilerini al
-                string arizaSecim = "";
-                if(tur=="1")
+                cihaz.SeriNumarasi = seriNo;
+                cihaz.MusteriNumarasi = musteriNo;
+                cihaz.Marka = marka;
+                cihaz.Model = model;
+                cihaz.ArizaAciklamasi = aciklama;
+                cihaz.ArizaSeviyesi = arizaSeviye;
+                
+                string arizaSecim;
+                if(cihaz is Bilgisayar bilgisayar)
                 {
                     Console.WriteLine("Anakart arızalı mı? (E/H)");
                     arizaSecim = Console.ReadLine()?.Trim() ?? "";
-                    //if(arizaSecim.ToUpper()=="E")
-                        //AnakartArizaliMi=true;
+                    if(arizaSecim.ToUpper()=="E")
+                        bilgisayar.AnakartArizaliMi=true;
+
+                    Console.WriteLine("Depolama birimi arızalı mı? (E/H)");
+                    arizaSecim = Console.ReadLine()?.Trim() ?? "";
+                    if (arizaSecim.ToUpper() == "E")
+                        bilgisayar.DepolamaBirimiArizaliMi = true;
                 }
+                else if(cihaz is Telefon telefon)
+                {
+                    Console.WriteLine("Ekran hasarlı mı? (E/H)");
+                    arizaSecim = Console.ReadLine()?.Trim() ?? "";
+                    if (arizaSecim.ToUpper() == "E")
+                        telefon.EkranHasarliMi = true;
+
+                    Console.WriteLine("Batarya hasarlı mı? (E/H)");
+                    arizaSecim = Console.ReadLine()?.Trim() ?? "";
+                    if (arizaSecim.ToUpper() == "E")
+                        telefon.BataryaHasarliMi = true;
+                }
+                else if (cihaz is Tablet tablet)
+                {
+                    Console.WriteLine("Dokunmatik arızalı mı? (E/H)");
+                    arizaSecim = Console.ReadLine()?.Trim() ?? "";
+                    if (arizaSecim.ToUpper() == "E")
+                        tablet.DokunmatikArizaliMi = true;
+
+                    Console.WriteLine("Şarj soketi arızalı mı? (E/H)");
+                    arizaSecim = Console.ReadLine()?.Trim() ?? "";
+                    if (arizaSecim.ToUpper() == "E")
+                        tablet.SarjSoketiArizaliMi = true;
+                }
+                
                 Console.Write("Parça maliyetini giriniz: ");
-                if(!decimal.TryParse(Console.ReadLine(), out decimal maliyet))
+                if(!decimal.TryParse(Console.ReadLine(), out decimal maliyet) || maliyet<0)
                 {
                     Console.WriteLine("Geçersiz maliyet girişi");
                     continue;
                 }
+                cihaz.ParcaMaliyeti = maliyet;
 
                 Console.Write("Garanti kapsamında mı? (E/H)");
                 string garanti = Console.ReadLine()?.Trim() ?? "";
+                //string garanti=Console.ReadLine()?.Trim().ToUpperInvariant() ?? "";
+                //cihaz.GarantiKapsamindaMi=garanti=="E";
                 if (garanti.ToUpper() == "E")
                     cihaz.GarantiKapsamindaMi = true;
                 else
                     cihaz.GarantiKapsamindaMi=false;
+                if(CihazKaydet(cihaz))
+                {
+                    Console.WriteLine("Cihaz başarıyla kaydedildi");
+                }
+            }
+            break;
+        case "4":
+            {
 
             }
             break;
-        //case "4":
         //case "5":
         //case "6":
         //case "7":
@@ -222,7 +288,6 @@ bool MusteriKaydet(Musteri musteri)
     musteriler.Add(musteri);
     return true;
 }
-
 bool MusteriKontrol(string musteriNo)
 {
     if (String.IsNullOrWhiteSpace(musteriNo))
@@ -256,4 +321,24 @@ bool TeknisyenKaydet(Teknisyen teknisyen)
     teknisyenBul.Add(teknisyen.TeknisyenNumarasi, teknisyen);
     return true;
 
+}
+bool CihazKaydet(Cihaz cihaz)
+{
+    if (cihaz == null || String.IsNullOrWhiteSpace(cihaz.SeriNumarasi))
+    {
+        Console.WriteLine("Cihaz veya seri numarası boş olamaz");
+        return false;
+    }
+    foreach(var item in cihazlar)
+    {
+        if(item.SeriNumarasi?.ToUpper()==cihaz.SeriNumarasi.ToUpper())
+        {
+            Console.WriteLine("Cihaz daha önce kaydedilmiş");
+            return false;
+        }
+    }
+    cihazlar.Add(cihaz);
+    cihazBul.Add(cihaz.SeriNumarasi,cihaz);
+    cihazKuyruk.Enqueue(cihaz);
+    return true;
 }
