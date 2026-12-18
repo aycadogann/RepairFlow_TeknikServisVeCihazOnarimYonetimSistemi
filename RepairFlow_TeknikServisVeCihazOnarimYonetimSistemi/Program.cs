@@ -320,7 +320,7 @@ do
                 if (siradakiCihaz.OnarilabilirMi())
                 {
                     siradakiCihaz.DurumGuncelle(CihazDurumu.Incelendi);
-                    Console.WriteLine($"{siradakiCihaz.SeriNumarasi} seri numaralı cihaz onarıldı");
+                    Console.WriteLine($"{siradakiCihaz.SeriNumarasi} seri numaralı cihaz incelendi");
                 }
                 else
                 {
@@ -499,7 +499,7 @@ bool CihazKaydet(Cihaz cihaz)
             return false;
         }
     }
-    if (!cihaz.DurumGuncelle(CihazDurumu.IncelemeBekliyor))
+    if (!cihaz.DurumGuncelle(CihazDurumu.Kaydedildi))
     {
         Console.WriteLine("Cihaz durumu güncelleme başarısız");
         return false;
