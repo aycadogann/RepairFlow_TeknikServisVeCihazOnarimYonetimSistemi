@@ -289,7 +289,7 @@ do
                 }
                 Console.Write("Teknisyen numarasını giriniz: ");
                 string teknisyenNo = Console.ReadLine()?.Trim() ?? "";
-                if (string.IsNullOrWhiteSpace(servisNo))
+                if (string.IsNullOrWhiteSpace(teknisyenNo))
                 {
                     Console.WriteLine("Teknisyen numarası boş olamaz");
                     break;
@@ -309,10 +309,40 @@ do
                     Console.WriteLine("Teknisyenin kapasitesi dolu");
                     break;
                 }
+
+                if (!string.IsNullOrWhiteSpace(cihaz.TeknisyenNumarasi))
+                {
+                    Console.WriteLine("Cihaza teknisyen ataması daha önce yapılmıştır");
+                    break;
+                }
                 //uzmanlık alanı uygun mu?
-                //if()
-
-
+                if (cihaz is Bilgisayar bilgisayar)
+                {
+                    if(!teknisyen.UzmanlikAlani.Equals("Bilgisayar",StringComparison.OrdinalIgnoreCase))
+                    {
+                        Console.WriteLine("Teknisyenin uzmanlık alanı cihaz türüne uygun değil");
+                        break;
+                    }
+                }
+                if (cihaz is Telefon telefon)
+                {
+                    if (!teknisyen.UzmanlikAlani.Equals("Telefon", StringComparison.OrdinalIgnoreCase))
+                    {
+                        Console.WriteLine("Teknisyenin uzmanlık alanı cihaz türüne uygun değil");
+                        break;
+                    }
+                }
+                if (cihaz is Tablet tablet)
+                {
+                    if (!teknisyen.UzmanlikAlani.Equals("Tablet", StringComparison.OrdinalIgnoreCase))
+                    {
+                        Console.WriteLine("Teknisyenin uzmanlık alanı cihaz türüne uygun değil");
+                        break;
+                    }
+                }
+                teknisyen?.AktifCihazlar.Add(cihaz);
+                cihaz.TeknisyenNumarasi = teknisyenNo;
+                cihaz.DurumGuncelle(CihazDurumu.Onarimda);
             }
             break;
         //case "7":
@@ -402,7 +432,7 @@ bool CihazKaydet(Cihaz cihaz)
         }
     }
     cihazlar.Add(cihaz);
-    cihazBul.Add(cihaz.SeriNumarasi,cihaz);
+    cihazBul.Add(cihaz.ServisTakipNumarasi,cihaz);
     cihazKuyruk.Enqueue(cihaz);
     return true;
 }
