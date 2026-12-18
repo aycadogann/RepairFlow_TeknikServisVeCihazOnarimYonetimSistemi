@@ -171,7 +171,7 @@ do
                     Console.WriteLine("Açıklama boş olamaz");
                     break;
                 }
-                Console.Write("Arıza seviyesini giriniz: (1-5)");
+                Console.Write("Arıza seviyesini giriniz (1-5):");
                 if(!int.TryParse(Console.ReadLine(), out int arizaSeviye) || arizaSeviye<1 || arizaSeviye>5)
                 {
                     Console.WriteLine("Geçersiz seviye girişi");
@@ -187,36 +187,36 @@ do
                 string arizaSecim;
                 if(cihaz is Bilgisayar bilgisayar)
                 {
-                    Console.WriteLine("Anakart arızalı mı? (E/H)");
+                    Console.Write("Anakart arızalı mı? (E/H) ");
                     arizaSecim = Console.ReadLine()?.Trim() ?? "";
                     if(arizaSecim.ToUpper()=="E")
                         bilgisayar.AnakartArizaliMi=true;
 
-                    Console.WriteLine("Depolama birimi arızalı mı? (E/H)");
+                    Console.Write("Depolama birimi arızalı mı? (E/H) ");
                     arizaSecim = Console.ReadLine()?.Trim() ?? "";
                     if (arizaSecim.ToUpper() == "E")
                         bilgisayar.DepolamaBirimiArizaliMi = true;
                 }
                 else if(cihaz is Telefon telefon)
                 {
-                    Console.WriteLine("Ekran hasarlı mı? (E/H)");
+                    Console.Write("Ekran hasarlı mı? (E/H) ");
                     arizaSecim = Console.ReadLine()?.Trim() ?? "";
                     if (arizaSecim.ToUpper() == "E")
                         telefon.EkranHasarliMi = true;
 
-                    Console.WriteLine("Batarya hasarlı mı? (E/H)");
+                    Console.Write("Batarya hasarlı mı? (E/H) ");
                     arizaSecim = Console.ReadLine()?.Trim() ?? "";
                     if (arizaSecim.ToUpper() == "E")
                         telefon.BataryaHasarliMi = true;
                 }
                 else if (cihaz is Tablet tablet)
                 {
-                    Console.WriteLine("Dokunmatik arızalı mı? (E/H)");
+                    Console.Write("Dokunmatik arızalı mı? (E/H) ");
                     arizaSecim = Console.ReadLine()?.Trim() ?? "";
                     if (arizaSecim.ToUpper() == "E")
                         tablet.DokunmatikArizaliMi = true;
 
-                    Console.WriteLine("Şarj soketi arızalı mı? (E/H)");
+                    Console.Write("Şarj soketi arızalı mı? (E/H) ");
                     arizaSecim = Console.ReadLine()?.Trim() ?? "";
                     if (arizaSecim.ToUpper() == "E")
                         tablet.SarjSoketiArizaliMi = true;
@@ -230,7 +230,7 @@ do
                 }
                 cihaz.ParcaMaliyeti = maliyet;
 
-                Console.Write("Garanti kapsamında mı? (E/H)");
+                Console.Write("Garanti kapsamında mı? (E/H) ");
                 string garanti = Console.ReadLine()?.Trim() ?? "";
                 //string garanti=Console.ReadLine()?.Trim().ToUpperInvariant() ?? "";
                 //cihaz.GarantiKapsamindaMi=garanti=="E";
