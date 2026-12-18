@@ -376,7 +376,7 @@ while (secim != "0");
 
 bool MusteriKaydet(Musteri musteri)
 {
-    if (musteri == null)
+    if (musteri == null || string.IsNullOrWhiteSpace(musteri.MusteriNumarasi))
     {
         Console.WriteLine("Müşteri boş olamaz");
         return false;
