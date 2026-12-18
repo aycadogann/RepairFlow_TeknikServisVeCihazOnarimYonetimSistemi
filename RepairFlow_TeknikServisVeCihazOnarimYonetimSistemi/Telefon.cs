@@ -21,6 +21,10 @@ public class Telefon : Cihaz
         decimal ekranOnarimi = 1500m;
         decimal bataryaOnarimi = 800m;
 
+        if (this.Durum == CihazDurumu.Onarilamadi)
+        {
+            return toplam;
+        }
         if (!GarantiKapsamindaMi)
             toplam += temelIscilik;
         if (EkranHasarliMi)

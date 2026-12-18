@@ -17,5 +17,17 @@ public class Teknisyen
 
     public List<Cihaz> AktifCihazlar = new List<Cihaz>();
 
+    public bool KapasiteVarMi()
+    {
+        if(string.IsNullOrWhiteSpace(this.TeknisyenNumarasi))
+        {
+            Console.WriteLine("Teknisyen numarası boş olamaz");
+            return false;
+        }
+        if (AktifCihazlar.Count >= MaksimumCihazKapasitesi)
+            return false;
+
+        return true;
+    }
 
 }

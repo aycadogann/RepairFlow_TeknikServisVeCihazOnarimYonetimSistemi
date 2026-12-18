@@ -16,7 +16,11 @@ public class Tablet : Cihaz
         decimal temelIscilik = 250m;
         decimal dokunmatikOnarimi = 1200m;
         decimal sarjsoketiOnarimi = 500m;
-        
+
+        if (this.Durum == CihazDurumu.Onarilamadi)
+        {
+            return toplam;
+        }
         if (!GarantiKapsamindaMi)
             toplam += temelIscilik;
         if (DokunmatikArizaliMi)

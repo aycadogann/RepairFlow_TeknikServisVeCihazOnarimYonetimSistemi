@@ -20,6 +20,11 @@ public class Bilgisayar : Cihaz
         decimal temelIscilik = 600m;
         decimal anakartOnarimi = 2500m;
         decimal depolamaBirimiOnarimi = 1000m;
+
+        if (this.Durum == CihazDurumu.Onarilamadi)
+        {
+            return toplam;
+        }
         if (!GarantiKapsamindaMi)
         {
             toplam += temelIscilik;

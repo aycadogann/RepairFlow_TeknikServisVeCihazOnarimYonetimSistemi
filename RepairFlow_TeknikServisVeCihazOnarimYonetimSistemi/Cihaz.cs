@@ -54,7 +54,8 @@ public abstract class Cihaz:IOnarilabilir
         {
             return false;
         }
-        return true; //Burası düzenlenecek
+        this.Durum = cihazDurumu;
+        return true;
     }
     public void CihazBilgisiGoster()
     {
