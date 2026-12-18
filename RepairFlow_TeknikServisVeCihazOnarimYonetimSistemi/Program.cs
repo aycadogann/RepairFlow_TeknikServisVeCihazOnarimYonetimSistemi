@@ -266,7 +266,7 @@ do
                     if (arizaSecim.ToUpper() == "E")
                         tablet.SarjSoketiArizaliMi = true;
                     else if (arizaSecim.ToUpper() == "H")
-                        tablet.DokunmatikArizaliMi = false;
+                        tablet.SarjSoketiArizaliMi = false;
                     else
                     {
                         Console.WriteLine("Geçersiz seçim");
@@ -288,8 +288,13 @@ do
                 //cihaz.GarantiKapsamindaMi=garanti=="E";
                 if (garanti.ToUpper() == "E")
                     cihaz.GarantiKapsamindaMi = true;
-                else
+                else if(garanti.ToUpper() == "H")
                     cihaz.GarantiKapsamindaMi = false;
+                else
+                {
+                    Console.WriteLine("Geçersiz giriş");
+                    continue;
+                }
                 if (CihazKaydet(cihaz))
                 {
                     Console.WriteLine("Cihaz başarıyla kaydedildi");
@@ -486,7 +491,7 @@ bool CihazKaydet(Cihaz cihaz)
         Console.WriteLine("Cihaz veya seri numarası boş olamaz");
         return false;
     }
-    if(cihaz.ArizaSeviyesi<1 || cihaz.ArizaSeviyesi>5)
+    if (cihaz.ArizaSeviyesi < 1 || cihaz.ArizaSeviyesi > 5)
     {
         Console.WriteLine("Arıza seviyesi 1-5 arasında olmalı");
         return false;
@@ -499,20 +504,23 @@ bool CihazKaydet(Cihaz cihaz)
             return false;
         }
     }
-    if (!cihaz.DurumGuncelle(CihazDurumu.Kaydedildi))
+    if (!cihaz.DurumGuncelle(CihazDurumu.IncelemeBekliyor))
     {
         Console.WriteLine("Cihaz durumu güncelleme başarısız");
         return false;
     }
-    cihazlar.Add(cihaz);
-    cihazBul.Add(cihaz.ServisTakipNumarasi, cihaz);
-    cihazKuyruk.Enqueue(cihaz);
+    Musteri musteri;
     foreach (var item in musteriler)
     {
-        if (cihaz.MusteriNumarasi == item.MusteriNumarasi)
+        if (item.MusteriNumarasi.ToUpper() == cihaz.MusteriNumarasi?.ToUpper())
         {
-            item.Cihazlar.Add(cihaz);
+            musteri = item;
         }
     }
+    cihazlar.Add(cihaz);
+    cihazBul.Add(cihaz.ServisTakipNumarasi, cihaz);
+    musteri.Cihazlar.Add(cihaz);
+    cihazKuyruk.Enqueue(cihaz);
+
     return true;
 }
