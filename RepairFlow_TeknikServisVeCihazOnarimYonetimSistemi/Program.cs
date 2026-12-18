@@ -171,7 +171,7 @@ do
                     Console.WriteLine("Açıklama boş olamaz");
                     break;
                 }
-                Console.Write("Arıza seviyesini giriniz (1-5):");
+                Console.Write("Arıza seviyesini giriniz (1-5): ");
                 if(!int.TryParse(Console.ReadLine(), out int arizaSeviye) || arizaSeviye<1 || arizaSeviye>5)
                 {
                     Console.WriteLine("Geçersiz seviye girişi");
@@ -257,7 +257,28 @@ do
                 }
             }
             break;
-        //case "5":
+        case "5":
+            {
+                if (cihazKuyruk.Count == 0)
+                {
+                    Console.WriteLine("İncelenecek cihaz bulunmamaktadır");
+                    break;
+                }
+                Cihaz siradakiCihaz = cihazKuyruk.Peek();
+                if(siradakiCihaz.OnarilabilirMi())
+                {
+                    siradakiCihaz.DurumGuncelle(CihazDurumu.Onarildi);
+                    Console.WriteLine($"{siradakiCihaz.SeriNumarasi} seri numaralı cihaz onarıldı");
+                }
+                else
+                {
+                    siradakiCihaz.DurumGuncelle(CihazDurumu.Onarilamadi);
+                    Console.WriteLine($"{siradakiCihaz.SeriNumarasi} seri numaralı cihaz onarılamadı");
+                }
+                cihazKuyruk.Dequeue();
+
+            }
+            break;
         //case "6":
         //case "7":
         //case "8":
