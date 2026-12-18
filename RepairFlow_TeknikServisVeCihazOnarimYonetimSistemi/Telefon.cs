@@ -32,4 +32,9 @@ public class Telefon : Cihaz
         return toplam;
 
     }
+
+    public override int TahminiOnarimSuresi()
+    {
+        return ArizaSeviyesi;
+    }
 }
