@@ -267,7 +267,7 @@ do
                 Cihaz siradakiCihaz = cihazKuyruk.Peek();
                 if(siradakiCihaz.OnarilabilirMi())
                 {
-                    siradakiCihaz.DurumGuncelle(CihazDurumu.Onarildi);
+                    siradakiCihaz.DurumGuncelle(CihazDurumu.Incelendi);
                     Console.WriteLine($"{siradakiCihaz.SeriNumarasi} seri numaralı cihaz onarıldı");
                 }
                 else
