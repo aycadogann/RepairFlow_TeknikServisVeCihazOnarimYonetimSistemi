@@ -276,10 +276,45 @@ do
                     Console.WriteLine($"{siradakiCihaz.SeriNumarasi} seri numaralı cihaz onarılamadı");
                 }
                 cihazKuyruk.Dequeue();
+            }
+            break;
+        case "6":
+            {
+                Console.Write("Cihazın servis takip numarasını giriniz: ");
+                string servisNo=Console.ReadLine()?.Trim() ?? "";
+                if(string.IsNullOrWhiteSpace(servisNo))
+                {
+                    Console.WriteLine("Servis numarası boş olamaz");
+                    break;
+                }
+                Console.Write("Teknisyen numarasını giriniz: ");
+                string teknisyenNo = Console.ReadLine()?.Trim() ?? "";
+                if (string.IsNullOrWhiteSpace(servisNo))
+                {
+                    Console.WriteLine("Teknisyen numarası boş olamaz");
+                    break;
+                }
+                if(!cihazBul.TryGetValue(servisNo, out Cihaz? cihaz))
+                {
+                    Console.WriteLine("Cihaz sistemde kayıtlı değil");
+                    break;
+                }
+                if(!teknisyenBul.TryGetValue(teknisyenNo, out Teknisyen? teknisyen))
+                {
+                    Console.WriteLine("Teknisyen sistemde kayıtlı değil");
+                    break;
+                }
+                if(teknisyen?.AktifCihazlar.Count>=teknisyen?.MaksimumCihazKapasitesi)
+                {
+                    Console.WriteLine("Teknisyenin kapasitesi dolu");
+                    break;
+                }
+                //uzmanlık alanı uygun mu?
+                //if()
+
 
             }
             break;
-        //case "6":
         //case "7":
         //case "8":
         //case "9":
