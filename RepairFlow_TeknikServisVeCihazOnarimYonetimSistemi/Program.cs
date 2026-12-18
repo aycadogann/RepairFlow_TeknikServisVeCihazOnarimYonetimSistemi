@@ -122,15 +122,15 @@ do
                     Console.WriteLine("Geçersiz müşteri numarası");
                     break;
                 }
-                if(!MusteriKontrol(musteriNo))
+                if (!MusteriKontrol(musteriNo))
                 {
                     Console.WriteLine("Müşteri sistemde kayıtlı değil");
                     break;
                 }
                 Console.Write("Cihaz türünü giriniz (1-Bilgisayar 2-Telefon 3-Tablet): ");
-                string tur= Console.ReadLine()?.Trim() ?? "";
+                string tur = Console.ReadLine()?.Trim() ?? "";
                 Cihaz cihaz;
-                if(tur=="1")
+                if (tur == "1")
                 {
                     cihaz = new Bilgisayar();
                 }
@@ -172,7 +172,7 @@ do
                     break;
                 }
                 Console.Write("Arıza seviyesini giriniz (1-5): ");
-                if(!int.TryParse(Console.ReadLine(), out int arizaSeviye) || arizaSeviye<1 || arizaSeviye>5)
+                if (!int.TryParse(Console.ReadLine(), out int arizaSeviye) || arizaSeviye < 1 || arizaSeviye > 5)
                 {
                     Console.WriteLine("Geçersiz seviye girişi");
                     continue;
@@ -183,21 +183,21 @@ do
                 cihaz.Model = model;
                 cihaz.ArizaAciklamasi = aciklama;
                 cihaz.ArizaSeviyesi = arizaSeviye;
-                
+
                 string arizaSecim;
-                if(cihaz is Bilgisayar bilgisayar)
+                if (cihaz is Bilgisayar bilgisayar)
                 {
                     Console.Write("Anakart arızalı mı? (E/H) ");
                     arizaSecim = Console.ReadLine()?.Trim() ?? "";
-                    if(arizaSecim.ToUpper()=="E")
-                        bilgisayar.AnakartArizaliMi=true;
+                    if (arizaSecim.ToUpper() == "E")
+                        bilgisayar.AnakartArizaliMi = true;
 
                     Console.Write("Depolama birimi arızalı mı? (E/H) ");
                     arizaSecim = Console.ReadLine()?.Trim() ?? "";
                     if (arizaSecim.ToUpper() == "E")
                         bilgisayar.DepolamaBirimiArizaliMi = true;
                 }
-                else if(cihaz is Telefon telefon)
+                else if (cihaz is Telefon telefon)
                 {
                     Console.Write("Ekran hasarlı mı? (E/H) ");
                     arizaSecim = Console.ReadLine()?.Trim() ?? "";
@@ -221,9 +221,9 @@ do
                     if (arizaSecim.ToUpper() == "E")
                         tablet.SarjSoketiArizaliMi = true;
                 }
-                
+
                 Console.Write("Parça maliyetini giriniz: ");
-                if(!decimal.TryParse(Console.ReadLine(), out decimal maliyet) || maliyet<0)
+                if (!decimal.TryParse(Console.ReadLine(), out decimal maliyet) || maliyet < 0)
                 {
                     Console.WriteLine("Geçersiz maliyet girişi");
                     continue;
@@ -237,8 +237,8 @@ do
                 if (garanti.ToUpper() == "E")
                     cihaz.GarantiKapsamindaMi = true;
                 else
-                    cihaz.GarantiKapsamindaMi=false;
-                if(CihazKaydet(cihaz))
+                    cihaz.GarantiKapsamindaMi = false;
+                if (CihazKaydet(cihaz))
                 {
                     Console.WriteLine("Cihaz başarıyla kaydedildi");
                 }
@@ -246,7 +246,7 @@ do
             break;
         case "4":
             {
-                if(cihazKuyruk.Count==0)
+                if (cihazKuyruk.Count == 0)
                 {
                     Console.WriteLine("İncelenecek cihaz yok");
                     continue;
@@ -265,7 +265,7 @@ do
                     break;
                 }
                 Cihaz siradakiCihaz = cihazKuyruk.Peek();
-                if(siradakiCihaz.OnarilabilirMi())
+                if (siradakiCihaz.OnarilabilirMi())
                 {
                     siradakiCihaz.DurumGuncelle(CihazDurumu.Incelendi);
                     Console.WriteLine($"{siradakiCihaz.SeriNumarasi} seri numaralı cihaz onarıldı");
@@ -281,8 +281,8 @@ do
         case "6":
             {
                 Console.Write("Cihazın servis takip numarasını giriniz: ");
-                string servisNo=Console.ReadLine()?.Trim() ?? "";
-                if(string.IsNullOrWhiteSpace(servisNo))
+                string servisNo = Console.ReadLine()?.Trim() ?? "";
+                if (string.IsNullOrWhiteSpace(servisNo))
                 {
                     Console.WriteLine("Servis numarası boş olamaz");
                     break;
@@ -294,17 +294,17 @@ do
                     Console.WriteLine("Teknisyen numarası boş olamaz");
                     break;
                 }
-                if(!cihazBul.TryGetValue(servisNo, out Cihaz? cihaz))
+                if (!cihazBul.TryGetValue(servisNo, out Cihaz? cihaz))
                 {
                     Console.WriteLine("Cihaz sistemde kayıtlı değil");
                     break;
                 }
-                if(!teknisyenBul.TryGetValue(teknisyenNo, out Teknisyen? teknisyen))
+                if (!teknisyenBul.TryGetValue(teknisyenNo, out Teknisyen? teknisyen))
                 {
                     Console.WriteLine("Teknisyen sistemde kayıtlı değil");
                     break;
                 }
-                if(teknisyen.AktifCihazlar.Count>=teknisyen.MaksimumCihazKapasitesi)
+                if (teknisyen.AktifCihazlar.Count >= teknisyen.MaksimumCihazKapasitesi)
                 {
                     Console.WriteLine("Teknisyenin kapasitesi dolu");
                     break;
@@ -315,14 +315,14 @@ do
                     Console.WriteLine("Cihaza teknisyen ataması daha önce yapılmıştır");
                     break;
                 }
-                if(cihaz.Durum!=CihazDurumu.Incelendi)
+                if (cihaz.Durum != CihazDurumu.Incelendi)
                 {
                     Console.WriteLine("İncelenmeyen cihazlara atama yapılamaz");
                     break;
                 }
                 if (cihaz is Bilgisayar bilgisayar)
                 {
-                    if(!teknisyen.UzmanlikAlani.Equals("Bilgisayar",StringComparison.OrdinalIgnoreCase))
+                    if (!teknisyen.UzmanlikAlani.Equals("Bilgisayar", StringComparison.OrdinalIgnoreCase))
                     {
                         Console.WriteLine("Teknisyenin uzmanlık alanı cihaz türüne uygun değil");
                         break;
@@ -344,10 +344,12 @@ do
                         break;
                     }
                 }
-                teknisyen.AktifCihazlar.Add(cihaz);
-                cihaz.TeknisyenNumarasi = teknisyenNo;
-                cihaz.DurumGuncelle(CihazDurumu.Onarimda);
-                cihazYigin.Push(cihaz);
+                if (cihaz.DurumGuncelle(CihazDurumu.Onarimda))
+                {
+                    teknisyen.AktifCihazlar.Add(cihaz);
+                    cihaz.TeknisyenNumarasi = teknisyenNo;
+                    cihazYigin.Push(cihaz);
+                }
             }
             break;
         case "7":
@@ -432,16 +434,18 @@ bool CihazKaydet(Cihaz cihaz)
         Console.WriteLine("Cihaz veya seri numarası boş olamaz");
         return false;
     }
-    foreach(var item in cihazlar)
+    foreach (var item in cihazlar)
     {
-        if(item.SeriNumarasi?.ToUpper()==cihaz.SeriNumarasi.ToUpper())
+        if (item.SeriNumarasi?.ToUpper() == cihaz.SeriNumarasi.ToUpper())
         {
             Console.WriteLine("Cihaz daha önce kaydedilmiş");
             return false;
         }
     }
     cihazlar.Add(cihaz);
-    cihazBul.Add(cihaz.ServisTakipNumarasi,cihaz);
+    cihazBul.Add(cihaz.ServisTakipNumarasi, cihaz);
+    cihaz.DurumGuncelle(CihazDurumu.IncelemeBekliyor);
     cihazKuyruk.Enqueue(cihaz);
+
     return true;
 }
