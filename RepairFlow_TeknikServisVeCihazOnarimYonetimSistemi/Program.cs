@@ -509,18 +509,16 @@ bool CihazKaydet(Cihaz cihaz)
         Console.WriteLine("Cihaz durumu güncelleme başarısız");
         return false;
     }
-    Musteri musteri;
+   
+    cihazlar.Add(cihaz);
+    cihazBul.Add(cihaz.ServisTakipNumarasi, cihaz);
+    cihazKuyruk.Enqueue(cihaz);
     foreach (var item in musteriler)
     {
         if (item.MusteriNumarasi.ToUpper() == cihaz.MusteriNumarasi?.ToUpper())
         {
-            musteri = item;
+            item.Cihazlar.Add(cihaz);
         }
     }
-    cihazlar.Add(cihaz);
-    cihazBul.Add(cihaz.ServisTakipNumarasi, cihaz);
-    musteri.Cihazlar.Add(cihaz);
-    cihazKuyruk.Enqueue(cihaz);
-
     return true;
 }
