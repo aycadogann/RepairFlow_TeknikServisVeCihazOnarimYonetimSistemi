@@ -88,7 +88,7 @@ do
                 Console.Write("Uzmanlık alanını giriniz (1-Bilgisayar 2-Telefon 3-Tablet): ");
                 string uzmanlikSecim = Console.ReadLine() ?? "";
                 Console.Write("Maksimum cihaz kapasitesini giriniz: ");
-                if (!int.TryParse(Console.ReadLine(), out int yeniCihazKapasite) && yeniCihazKapasite <= 0)
+                if (!int.TryParse(Console.ReadLine(), out int yeniCihazKapasite) || yeniCihazKapasite <= 0)
                 {
                     Console.WriteLine("Geçersiz kapasite girişi!");
                     continue;
@@ -304,7 +304,7 @@ do
                     Console.WriteLine("Teknisyen sistemde kayıtlı değil");
                     break;
                 }
-                if(teknisyen?.AktifCihazlar.Count>=teknisyen?.MaksimumCihazKapasitesi)
+                if(teknisyen.AktifCihazlar.Count>=teknisyen.MaksimumCihazKapasitesi)
                 {
                     Console.WriteLine("Teknisyenin kapasitesi dolu");
                     break;
@@ -315,7 +315,6 @@ do
                     Console.WriteLine("Cihaza teknisyen ataması daha önce yapılmıştır");
                     break;
                 }
-                //uzmanlık alanı uygun mu?
                 if (cihaz is Bilgisayar bilgisayar)
                 {
                     if(!teknisyen.UzmanlikAlani.Equals("Bilgisayar",StringComparison.OrdinalIgnoreCase))
@@ -343,9 +342,14 @@ do
                 teknisyen?.AktifCihazlar.Add(cihaz);
                 cihaz.TeknisyenNumarasi = teknisyenNo;
                 cihaz.DurumGuncelle(CihazDurumu.Onarimda);
+                cihazYigin.Push(cihaz);
             }
             break;
-        //case "7":
+        case "7":
+            {
+
+            }
+            break;
         //case "8":
         //case "9":
         //case "10":
