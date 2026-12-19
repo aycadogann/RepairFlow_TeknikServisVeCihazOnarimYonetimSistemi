@@ -288,7 +288,7 @@ do
                 //cihaz.GarantiKapsamindaMi=garanti=="E";
                 if (garanti.ToUpper() == "E")
                     cihaz.GarantiKapsamindaMi = true;
-                else if(garanti.ToUpper() == "H")
+                else if (garanti.ToUpper() == "H")
                     cihaz.GarantiKapsamindaMi = false;
                 else
                 {
@@ -411,7 +411,39 @@ do
             break;
         case "7":
             {
-
+                if (cihazYigin.Count == 0)
+                {
+                    Console.WriteLine("Cihaz bulunmamaktadır");
+                    break;
+                }
+                Cihaz sonCihaz = cihazYigin.Peek();
+                if (string.IsNullOrWhiteSpace(sonCihaz.TeknisyenNumarasi) || !teknisyenBul.TryGetValue(sonCihaz.TeknisyenNumarasi, out Teknisyen? teknisyen))
+                {
+                    Console.WriteLine("Cihazın bağlı olduğu bir teknisyen bulunmamaktadır");
+                    break;
+                }
+                if (!teknisyen.AktifCihazlar.Contains(sonCihaz))
+                {
+                    Console.WriteLine("Cihaz teknisyenin aktif cihaz listesinde yer almamakta");
+                    break;
+                }
+                if (sonCihaz.Durum == CihazDurumu.Onarildi || sonCihaz.Durum==CihazDurumu.TeslimEdildi)
+                {
+                    Console.WriteLine("Cihaz durumu geri alınabilecek seviyede değil");
+                    break;
+                }
+                //todo: cihazı başka teknisyene ata kontrolü yapılacak!!!!
+                if (!sonCihaz.DurumGuncelle(CihazDurumu.Incelendi))
+                {
+                    Console.WriteLine("Cihaz durumu güncellenemedi");
+                    break;
+                }
+                if (cihazYigin.TryPop(out Cihaz? chz))
+                {
+                    chz.TeknisyenNumarasi = null;
+                    teknisyen.AktifCihazlar.Remove(chz);
+                    break;
+                }
             }
             break;
         //case "8":
@@ -509,7 +541,7 @@ bool CihazKaydet(Cihaz cihaz)
         Console.WriteLine("Cihaz durumu güncelleme başarısız");
         return false;
     }
-   
+
     cihazlar.Add(cihaz);
     cihazBul.Add(cihaz.ServisTakipNumarasi, cihaz);
     cihazKuyruk.Enqueue(cihaz);
