@@ -470,6 +470,11 @@ bool MusteriKaydet(Musteri musteri)
         Console.WriteLine("Müşteri boş olamaz");
         return false;
     }
+    if (string.IsNullOrWhiteSpace(musteri.AdSoyad))
+    {
+        Console.WriteLine("Müşteri adı soyadı olamaz");
+        return false;
+    }
     foreach (var item in musteriler)
     {
         //if (string.Equals(item.MusteriNumarasi, musteri.MusteriNumarasi, StringComparison.OrdinalIgnoreCase))
