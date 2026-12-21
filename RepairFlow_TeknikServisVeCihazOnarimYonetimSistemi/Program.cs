@@ -529,6 +529,11 @@ bool CihazKaydet(Cihaz cihaz)
         Console.WriteLine("Cihaz veya seri numarası boş olamaz");
         return false;
     }
+    if (string.IsNullOrWhiteSpace(cihaz.MusteriNumarasi) || !MusteriKontrol(cihaz.MusteriNumarasi))
+    {
+        Console.WriteLine("Müşteri numarasını kontrol edin");
+        return false;
+    }
     if (cihaz.ArizaSeviyesi < 1 || cihaz.ArizaSeviyesi > 5)
     {
         Console.WriteLine("Arıza seviyesi 1-5 arasında olmalı");
