@@ -324,15 +324,16 @@ do
                 Cihaz siradakiCihaz = cihazKuyruk.Peek();
                 if (siradakiCihaz.OnarilabilirMi())
                 {
-                    siradakiCihaz.DurumGuncelle(CihazDurumu.Incelendi);
+                    if (siradakiCihaz.DurumGuncelle(CihazDurumu.Incelendi))
+                        cihazKuyruk.Dequeue();
                     Console.WriteLine($"{siradakiCihaz.SeriNumarasi} seri numaralı cihaz incelendi");
                 }
                 else
                 {
-                    siradakiCihaz.DurumGuncelle(CihazDurumu.Onarilamadi);
+                    if (siradakiCihaz.DurumGuncelle(CihazDurumu.Onarilamadi))
+                        cihazKuyruk.Dequeue();
                     Console.WriteLine($"{siradakiCihaz.SeriNumarasi} seri numaralı cihaz onarılamadı");
                 }
-                cihazKuyruk.Dequeue();
             }
             break;
         case "6":
@@ -427,7 +428,7 @@ do
                     Console.WriteLine("Cihaz teknisyenin aktif cihaz listesinde yer almamakta");
                     break;
                 }
-                if (sonCihaz.Durum == CihazDurumu.Onarildi || sonCihaz.Durum==CihazDurumu.TeslimEdildi)
+                if (sonCihaz.Durum == CihazDurumu.Onarildi || sonCihaz.Durum == CihazDurumu.TeslimEdildi)
                 {
                     Console.WriteLine("Cihaz durumu geri alınabilecek seviyede değil");
                     break;
