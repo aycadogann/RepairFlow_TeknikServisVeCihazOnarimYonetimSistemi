@@ -1,13 +1,13 @@
 ﻿namespace RepairFlow;
 
-public abstract class Cihaz:IOnarilabilir
+public abstract class Cihaz : IOnarilabilir
 {
     private static int sayac = 1000;
     protected Cihaz()
     {
         sayac++;
         ServisTakipNumarasi = "SRV-" + sayac.ToString();
-        KayitTarihi=DateTime.Now;
+        KayitTarihi = DateTime.Now;
     }
     private int arizaSeviyesi;
     private decimal parcaMaliyeti;
@@ -41,7 +41,7 @@ public abstract class Cihaz:IOnarilabilir
         }
     }
     public CihazDurumu Durum { get; private set; }
-    
+
     public DateTime? KayitTarihi { get; set; }
     public bool GarantiKapsamindaMi { get; set; }
 
@@ -50,12 +50,62 @@ public abstract class Cihaz:IOnarilabilir
     public abstract int TahminiOnarimSuresi();
     public bool DurumGuncelle(CihazDurumu cihazDurumu)
     {
-        if (!OnarilabilirMi())
+        if (this.Durum == cihazDurumu)
         {
+            Console.WriteLine($"Cihaz durumu zaten {cihazDurumu}");
             return false;
         }
-        this.Durum = cihazDurumu;
-        return true;
+        if(this.Durum == CihazDurumu.IncelemeBekliyor)
+        {
+            if(cihazDurumu==CihazDurumu.Incelendi || cihazDurumu==CihazDurumu.Onarimda)
+            {
+                this.Durum = cihazDurumu;
+                return true;
+            }
+            Console.WriteLine("Geçersiz geçiş");
+            return false;
+        }
+        else if(this.Durum==CihazDurumu.Incelendi)
+        {
+            if(cihazDurumu==CihazDurumu.Onarimda || cihazDurumu==CihazDurumu.TeslimEdildi)
+            {
+                this.Durum = cihazDurumu;
+                return true;
+            }
+            Console.WriteLine("Geçersiz geçiş");
+            return false;
+        }
+        else if (this.Durum == CihazDurumu.Onarimda)
+        {
+            if (cihazDurumu == CihazDurumu.Onarildi || cihazDurumu == CihazDurumu.Onarilamadi
+                || cihazDurumu == CihazDurumu.IncelemeBekliyor)
+            {
+                this.Durum = cihazDurumu;
+                return true;
+            }
+            Console.WriteLine("Geçersiz geçiş");
+            return false;
+        }
+        else if (this.Durum == CihazDurumu.Onarildi || this.Durum==CihazDurumu.Onarilamadi)
+        {
+            if (cihazDurumu == CihazDurumu.TeslimEdildi)
+            {
+                this.Durum = CihazDurumu.TeslimEdildi;
+                return true;
+            }
+            else 
+            {
+                Console.WriteLine("Geçersiz geçiş");
+                return false; 
+            }
+        }
+        else if (this.Durum == CihazDurumu.TeslimEdildi)
+        {
+            Console.WriteLine("Cihaz teslim edilmiş");
+            return false;
+        }
+        Console.WriteLine("Geçersiz geçiş");
+        return false;
     }
     public void CihazBilgisiGoster()
     {
@@ -71,7 +121,7 @@ public abstract class Cihaz:IOnarilabilir
         Console.WriteLine($"Parça maliyeti: {this.ParcaMaliyeti}");
         Console.WriteLine($"Durumu: {this.Durum}");
         Console.WriteLine($"Kayıt tarihi: {KayitTarihi}");
-        Console.WriteLine($"Garanti kapsamında mı: {(this.GarantiKapsamindaMi ? "Evet": "Hayır")}");
+        Console.WriteLine($"Garanti kapsamında mı: {(this.GarantiKapsamindaMi ? "Evet" : "Hayır")}");
     }
 
 }

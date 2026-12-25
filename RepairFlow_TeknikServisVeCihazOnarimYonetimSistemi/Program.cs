@@ -428,9 +428,9 @@ do
                     Console.WriteLine("Cihaz teknisyenin aktif cihaz listesinde yer almamakta");
                     break;
                 }
-                if (sonCihaz.Durum == CihazDurumu.Onarildi || sonCihaz.Durum == CihazDurumu.TeslimEdildi)
+                if (sonCihaz.Durum != CihazDurumu.Onarimda)
                 {
-                    Console.WriteLine("Cihaz durumu geri alınabilecek seviyede değil");
+                    Console.WriteLine("Bu cihazın ataması geri alınamaz");
                     break;
                 }
                 //todo: cihazı başka teknisyene ata kontrolü yapılacak!!!!
