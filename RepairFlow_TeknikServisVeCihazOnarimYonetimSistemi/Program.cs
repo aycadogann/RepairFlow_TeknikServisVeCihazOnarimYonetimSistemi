@@ -404,8 +404,11 @@ do
                 }
                 if (cihaz.DurumGuncelle(CihazDurumu.Onarimda))
                 {
-                    teknisyen.AktifCihazlar.Add(cihaz);
-                    cihaz.TeknisyenNumarasi = teknisyenNo;
+                    if (!teknisyen.CihazAta(cihaz))
+                    {
+                        Console.WriteLine("Cihaz atama gerçekleştirilemedi");
+                        break;
+                    }
                     cihazYigin.Push(cihaz);
                 }
             }
@@ -447,7 +450,43 @@ do
                 }
             }
             break;
-        //case "8":
+        case "8":
+            {
+                Console.Write("Servis takip numarasını giriniz: ");
+                string servisNo = Console.ReadLine()?.Trim() ?? "";
+                if (string.IsNullOrWhiteSpace(servisNo))
+                {
+                    Console.WriteLine("Servis numarası boş olamaz");
+                    break;
+                }
+                if (!cihazBul.TryGetValue(servisNo, out Cihaz? cihaz))
+                {
+                    Console.WriteLine("Cihaz kayıtlı değil");
+                    break;
+                }
+                if (cihaz.Durum != CihazDurumu.Onarimda)
+                {
+                    Console.WriteLine("Cihaz onarimda değil");
+                    break;
+                }
+                Teknisyen? teknisyen = null;
+                if (string.IsNullOrWhiteSpace(cihaz.TeknisyenNumarasi))
+                {
+                    Console.WriteLine("Teknisyen numarası boş olamaz");
+                    break;
+                }
+                if (!teknisyenBul.TryGetValue(cihaz.TeknisyenNumarasi, out teknisyen))
+                {
+                    Console.WriteLine("Teknisyen kayıtlı değil");
+                    break;
+                }
+                if (!teknisyen.AktifCihazlar.Contains(cihaz))
+                {
+                    Console.WriteLine("Cihaz teknisyen listesinde kayıtlı değil");
+                    break;
+                }
+            }
+            break;
         //case "9":
         //case "10":
         //case "11":

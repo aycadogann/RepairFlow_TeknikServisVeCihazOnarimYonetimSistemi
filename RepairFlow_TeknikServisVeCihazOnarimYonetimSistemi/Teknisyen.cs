@@ -29,5 +29,56 @@ public class Teknisyen
 
         return true;
     }
+    public bool CihazAta(Cihaz cihaz)
+    {
+        if(cihaz==null || string.IsNullOrWhiteSpace(cihaz.ServisTakipNumarasi))
+        {
+            Console.WriteLine("cihaz boş olamaz");
+            return false;
+        }
+        if (!KapasiteVarMi())
+        {
+            Console.WriteLine("Teknisyen kapasitesi dolu");
+            return false;
+        }
+        if (!string.IsNullOrWhiteSpace(cihaz.TeknisyenNumarasi))
+        {
+            Console.WriteLine("Cihazın teknisyen ataması zaten yapılmış");
+            return false;
+        }
+        if (cihaz is Bilgisayar bilgisayar)
+        {
+            if (!this.UzmanlikAlani.Equals("Bilgisayar", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Teknisyenin uzmanlık alanı cihaz türüne uygun değil");
+                return false;
+            }
+        }
+        if (cihaz is Telefon telefon)
+        {
+            if (!this.UzmanlikAlani.Equals("Telefon", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Teknisyenin uzmanlık alanı cihaz türüne uygun değil");
+                return false;
+            }
+        }
+        if (cihaz is Tablet tablet)
+        {
+            if (!this.UzmanlikAlani.Equals("Tablet", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Teknisyenin uzmanlık alanı cihaz türüne uygun değil");
+                return false;
+            }
+        }
+        if(this.AktifCihazlar.Contains(cihaz))
+        {
+            Console.WriteLine("Cihaz aktif cihazlar listesinde kayıtllı");
+            return false;
+        }
+        this.AktifCihazlar.Add(cihaz);
+        cihaz.TeknisyenNumarasi= this.TeknisyenNumarasi ;
+        return true;
+    }
 
+    //public bool CihazCikar(Cihaz cihaz) { }
 }
