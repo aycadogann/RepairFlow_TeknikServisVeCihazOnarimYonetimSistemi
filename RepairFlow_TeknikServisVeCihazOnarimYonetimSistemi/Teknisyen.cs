@@ -2,11 +2,11 @@
 
 public class Teknisyen
 {
-    public Teknisyen(string teknisyenNumarasi, string adSoyad, string uzmanlikAlani ,int maksimumCihazKapasitesi)
+    public Teknisyen(string teknisyenNumarasi, string adSoyad, string uzmanlikAlani, int maksimumCihazKapasitesi)
     {
         TeknisyenNumarasi = teknisyenNumarasi;
         AdSoyad = adSoyad;
-        UzmanlikAlani=uzmanlikAlani;
+        UzmanlikAlani = uzmanlikAlani;
         MaksimumCihazKapasitesi = maksimumCihazKapasitesi;
     }
     public string TeknisyenNumarasi { get; set; }
@@ -19,7 +19,7 @@ public class Teknisyen
 
     public bool KapasiteVarMi()
     {
-        if(string.IsNullOrWhiteSpace(this.TeknisyenNumarasi))
+        if (string.IsNullOrWhiteSpace(this.TeknisyenNumarasi))
         {
             Console.WriteLine("Teknisyen numarası boş olamaz");
             return false;
@@ -31,7 +31,7 @@ public class Teknisyen
     }
     public bool CihazAta(Cihaz cihaz)
     {
-        if(cihaz==null || string.IsNullOrWhiteSpace(cihaz.ServisTakipNumarasi))
+        if (cihaz == null || string.IsNullOrWhiteSpace(cihaz.ServisTakipNumarasi))
         {
             Console.WriteLine("cihaz boş olamaz");
             return false;
@@ -70,19 +70,29 @@ public class Teknisyen
                 return false;
             }
         }
-        if(this.AktifCihazlar.Contains(cihaz))
+        if (this.AktifCihazlar.Contains(cihaz))
         {
             Console.WriteLine("Cihaz aktif cihazlar listesinde kayıtllı");
             return false;
         }
         this.AktifCihazlar.Add(cihaz);
-        cihaz.TeknisyenNumarasi= this.TeknisyenNumarasi ;
+        cihaz.TeknisyenNumarasi = this.TeknisyenNumarasi;
         return true;
     }
 
-    public bool CihazCikar(Cihaz cihaz) 
+    public bool CihazCikar(Cihaz cihaz)
     {
         //Aktif cihazlar listesinden çıkar
         return true;
+    }
+    public void TeknisyenBilgisiGoster()
+    {
+        Console.WriteLine("\n===Teknisyen Bilgisi===");
+        Console.WriteLine($"Teknisyen numarası: {this.TeknisyenNumarasi}");
+        Console.WriteLine($"Teknisyen adı soyadı: {this.AdSoyad}");
+        Console.WriteLine($"Uzmanlık alanı: {this.UzmanlikAlani}");
+        Console.WriteLine($"Maksimum cihaz kapasitesi: {this.MaksimumCihazKapasitesi}");
+        Console.WriteLine($"Tamamlanan onarım sayısı: {this.TamamlananOnarimSayisi}");
+        Console.WriteLine($"Aktif cihaz sayısı: {this.AktifCihazlar.Count}");
     }
 }

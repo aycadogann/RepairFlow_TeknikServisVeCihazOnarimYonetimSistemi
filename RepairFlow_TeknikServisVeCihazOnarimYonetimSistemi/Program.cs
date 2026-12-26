@@ -582,7 +582,26 @@ do
                 }
             }
             break;
-        //case "14":
+        case "14":
+            {
+                Console.Write("Teknisyen numarasını giriniz: ");
+                string teknisyenNo = Console.ReadLine()?.Trim() ?? "";
+                if(string.IsNullOrWhiteSpace(teknisyenNo))
+                {
+                    Console.WriteLine("Teknisyen numarası boş olamaz");
+                    break;
+                }
+                Teknisyen? teknisyen = null;
+                if(teknisyenBul.TryGetValue(teknisyenNo,out teknisyen))
+                {
+                    teknisyen.TeknisyenBilgisiGoster();
+                }
+                else
+                {
+                    Console.WriteLine("Teknisyen bulunamadı");
+                }
+            }
+            break;
         //case "15":
         //case "16":
         default:
