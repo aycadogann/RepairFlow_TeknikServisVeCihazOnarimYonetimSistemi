@@ -57,7 +57,8 @@ public abstract class Cihaz : IOnarilabilir
         }
         if(this.Durum == CihazDurumu.IncelemeBekliyor)
         {
-            if(cihazDurumu==CihazDurumu.Incelendi || cihazDurumu==CihazDurumu.Onarimda)
+            //if(cihazDurumu==CihazDurumu.Incelendi || cihazDurumu==CihazDurumu.Onarimda)
+            if(cihazDurumu==CihazDurumu.Incelendi)
             {
                 this.Durum = cihazDurumu;
                 return true;
@@ -67,7 +68,8 @@ public abstract class Cihaz : IOnarilabilir
         }
         else if(this.Durum==CihazDurumu.Incelendi)
         {
-            if(cihazDurumu==CihazDurumu.Onarimda || cihazDurumu==CihazDurumu.TeslimEdildi)
+            //if(cihazDurumu==CihazDurumu.Onarimda || cihazDurumu==CihazDurumu.TeslimEdildi)
+            if(cihazDurumu==CihazDurumu.Onarimda)
             {
                 this.Durum = cihazDurumu;
                 return true;

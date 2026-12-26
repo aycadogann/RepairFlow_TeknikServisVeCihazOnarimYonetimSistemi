@@ -485,6 +485,45 @@ do
                     Console.WriteLine("Cihaz teknisyen listesinde kayıtlı değil");
                     break;
                 }
+                if (cihaz.OnarilabilirMi())
+                {
+                    if (teknisyen.CihazCikar(cihaz))
+                    {
+                        if (cihaz.DurumGuncelle(CihazDurumu.Onarildi))
+                        {
+                            Console.WriteLine("Cihaz başarılıyla onarıldı");
+                            teknisyen.TamamlananOnarimSayisi++;
+                        }
+                        else
+                        {
+                            teknisyen.CihazAta(cihaz);
+                            Console.WriteLine("Durum güncellenemedi.");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Cihaz teknisyen listesinden çıkarılamadı");
+                    }
+                }
+                else
+                {
+                    if(teknisyen.CihazCikar(cihaz))
+                    {
+                        if(cihaz.DurumGuncelle(CihazDurumu.Onarilamadi))
+                        {
+                            Console.WriteLine("Cihaz onarılamadı");
+                        }
+                        else
+                        {
+                            teknisyen.CihazAta(cihaz);
+                            Console.WriteLine("Durum güncellenemedi");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Cihaz teknisyen listesinden çıkarılamadı");
+                    }
+                }
             }
             break;
         //case "9":

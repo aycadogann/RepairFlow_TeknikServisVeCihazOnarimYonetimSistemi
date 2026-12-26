@@ -80,5 +80,9 @@ public class Teknisyen
         return true;
     }
 
-    //public bool CihazCikar(Cihaz cihaz) { }
+    public bool CihazCikar(Cihaz cihaz) 
+    {
+        //Aktif cihazlar listesinden çıkar
+        return true;
+    }
 }
