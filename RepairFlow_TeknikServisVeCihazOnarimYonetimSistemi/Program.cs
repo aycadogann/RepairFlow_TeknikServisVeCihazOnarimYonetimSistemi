@@ -864,14 +864,81 @@ bool CihazKaydet(Cihaz cihaz)
     }
     return (incelemeBekleyen, incelenmis, onarimda, onarilmis, onarilamayan, teslimEdilen);
 }
-
-int OrtalamaBasariliOnarim()
+decimal ToplamUcret()
 {
-    if(cihazlar.Count == 0)
-        return 0;
+    decimal toplam = 0m;
+    foreach (var item in cihazlar)
+    {
+        if(item.OdemeAlindiMi)
+        {
+            toplam+=item.KesinlesenUcret;
+        }
+    }
+    return toplam;
+}
+decimal OrtalamaBasariliOnarim()
+{
+    decimal toplam = 0m;
+    int basariliOnarim = 0;
+
+    foreach(var item in cihazlar)
+    {
+        if(item.OnarimSonucu==CihazDurumu.Onarildi)
+        {
+            basariliOnarim++;
+            toplam += item.KesinlesenUcret;
+        }
+    }
+    if (basariliOnarim == 0)
+        return 0m;
+    return toplam / (decimal)basariliOnarim;
 
 }
-
+Musteri? EnFazlaCihaziOlanMusteri()
+{
+    Musteri? enFazlaCihaziOlanMusteri = null;
+    int enYuksekDeger = -1;
+    foreach (var item in musteriler)
+    {
+        if (item.Cihazlar.Count > enYuksekDeger)
+        {
+            enFazlaCihaziOlanMusteri = item;
+            enYuksekDeger=item.Cihazlar.Count;  
+        }
+    }
+    return enFazlaCihaziOlanMusteri;
+}
+Teknisyen? EnBasariliTeknisyen()
+{
+    Teknisyen? teknisyen = null;
+    int onarimSayisi = -1;
+    foreach (var item in teknisyenler)
+    {
+        if(item.TamamlananOnarimSayisi>onarimSayisi)
+        {
+            teknisyen = item;
+            onarimSayisi=item.TamamlananOnarimSayisi;
+        }
+    }
+    return teknisyen;
+}
+Cihaz? EnPahaliOnarim()
+{
+    Cihaz? cihaz = null;
+    decimal ucret = 0m;
+    foreach (var item in cihazlar)
+    {
+        if (item.OnarimSonucu == CihazDurumu.Onarildi)
+        {
+            if (item.KesinlesenUcret > ucret)
+            {
+                ucret = item.KesinlesenUcret;
+                cihaz = item;
+            }
+        }
+    }
+    return cihaz;
+}
 string Rapor()
 {
     StringBuilder sb = new StringBuilder();
@@ -893,12 +960,12 @@ string Rapor()
     sb.AppendLine($"Onarılamayan cihaz : {DurumaGoreCihazSayisi().onarilamayan}");
     sb.AppendLine($"Teslim edilen cihaz : {DurumaGoreCihazSayisi().teslimEdilen}");
     sb.AppendLine("");
-    sb.AppendLine("Toplam tahsil edilen ücret : ");
-    sb.AppendLine("Ortalama başarılı onarım : ");
+    sb.AppendLine($"Toplam tahsil edilen ücret : {ToplamUcret():F2}");
+    sb.AppendLine($"Ortalama başarılı onarım : {OrtalamaBasariliOnarim():F2}");
     sb.AppendLine("");
-    sb.AppendLine("En fazla cihazı olan müşteri : ");
-    sb.AppendLine("En başarılı teknisyen : ");
-    sb.AppendLine("En pahalı onarım :");
+    sb.AppendLine($"En fazla cihazı olan müşteri : {EnFazlaCihaziOlanMusteri()?.Cihazlar.Count}");
+    sb.AppendLine($"En başarılı teknisyen : {EnBasariliTeknisyen()?.TeknisyenNumarasi} - {EnBasariliTeknisyen()?.AdSoyad}");
+    sb.AppendLine(EnPahaliOnarim()==null ? "Başarılı onarım yok" : $"EnPahaliOnarim: {EnPahaliOnarim()?.SeriNumarasi} - {EnPahaliOnarim()?.KesinlesenUcret:F2}");
     sb.AppendLine("");
     sb.AppendLine(new string('=', 40));
 
