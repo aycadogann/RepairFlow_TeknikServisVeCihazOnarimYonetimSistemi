@@ -602,7 +602,19 @@ do
                 }
             }
             break;
-        //case "15":
+        case "15":
+            {
+                if(cihazlar.Count==0)
+                {
+                    Console.WriteLine("Kayıtlı cihaz bulunmamaktadır");
+                    break;
+                }
+                foreach(var chz in cihazlar)
+                {
+                    chz.CihazBilgisiGoster();
+                }
+            }
+            break;
         //case "16":
         default:
             Console.WriteLine("Geçersiz seçim");
