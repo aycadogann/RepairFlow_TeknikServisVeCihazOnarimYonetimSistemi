@@ -82,7 +82,13 @@ public class Teknisyen
 
     public bool CihazCikar(Cihaz cihaz)
     {
-        //Aktif cihazlar listesinden çıkar
+        if (cihaz == null || string.IsNullOrWhiteSpace(cihaz.ServisTakipNumarasi))
+        {
+            Console.WriteLine("cihaz boş olamaz");
+            return false;
+        }
+
+        AktifCihazlar.Remove(cihaz);
         return true;
     }
     public void TeknisyenBilgisiGoster()
