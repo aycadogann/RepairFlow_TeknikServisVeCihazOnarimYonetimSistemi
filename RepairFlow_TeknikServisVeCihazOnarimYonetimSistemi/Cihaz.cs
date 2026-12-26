@@ -113,17 +113,19 @@ public abstract class Cihaz : IOnarilabilir
     {
         Console.WriteLine("\n===Cihaz Bilgisi===");
         Console.WriteLine($"Servis takip numarası: {this.ServisTakipNumarasi}");
-        Console.WriteLine($"Seri numarası: {this.SeriNumarasi}");
+        //Console.WriteLine($"Seri numarası: {this.SeriNumarasi}");
         Console.WriteLine($"Müşteri numarası: {this.MusteriNumarasi}");
         Console.WriteLine($"Teknisyen numarası: {this.TeknisyenNumarasi}");
         Console.WriteLine($"Marka: {this.Marka}");
         Console.WriteLine($"Model: {this.Model}");
         Console.WriteLine($"Arıza açıklaması: {this.ArizaAciklamasi}");
-        Console.WriteLine($"Arıza seviyesi: {this.ArizaSeviyesi}");
-        Console.WriteLine($"Parça maliyeti: {this.ParcaMaliyeti}");
+        //Console.WriteLine($"Arıza seviyesi: {this.ArizaSeviyesi}");
+        //Console.WriteLine($"Parça maliyeti: {this.ParcaMaliyeti}");
         Console.WriteLine($"Durumu: {this.Durum}");
         Console.WriteLine($"Kayıt tarihi: {KayitTarihi}");
-        Console.WriteLine($"Garanti kapsamında mı: {(this.GarantiKapsamindaMi ? "Evet" : "Hayır")}");
+        //Console.WriteLine($"Garanti kapsamında mı: {(this.GarantiKapsamindaMi ? "Evet" : "Hayır")}");
+    
+    //ücret bilgisini ekle
     }
 
 }

@@ -507,9 +507,9 @@ do
                 }
                 else
                 {
-                    if(teknisyen.CihazCikar(cihaz))
+                    if (teknisyen.CihazCikar(cihaz))
                     {
-                        if(cihaz.DurumGuncelle(CihazDurumu.Onarilamadi))
+                        if (cihaz.DurumGuncelle(CihazDurumu.Onarilamadi))
                         {
                             Console.WriteLine("Cihaz onarılamadı");
                         }
@@ -530,16 +530,34 @@ do
         //case "10":
         case "11":
             {
-                foreach(var item in cihazlar)
+                foreach (var item in cihazlar)
                 {
-                    if(item.Durum==CihazDurumu.Onarilamadi)
+                    if (item.Durum == CihazDurumu.Onarilamadi)
                     {
                         item.CihazBilgisiGoster();
                     }
                 }
             }
             break;
-        //case "12":
+        case "12":
+            {
+                Console.Write("Cihaz servis numarasını giriniz: ");
+                string servisNo = Console.ReadLine()?.Trim() ?? "";
+                if (string.IsNullOrWhiteSpace(servisNo))
+                {
+                    Console.WriteLine("Servis numarası boş olamaz");
+                    break;
+                }
+                Cihaz? cihaz = null;
+                if (!cihazBul.TryGetValue(servisNo, out cihaz))
+                {
+                    Console.WriteLine($"{servisNo} ile kayıtlı bir cihaz bulunamadı");
+                    break;
+                }
+                cihaz.CihazBilgisiGoster();
+
+            }
+            break;
         //case "13":
         //case "14":
         //case "15":
