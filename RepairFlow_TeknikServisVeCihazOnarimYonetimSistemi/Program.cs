@@ -1,4 +1,5 @@
 ﻿using RepairFlow;
+using System.Text;
 
 string secim;
 
@@ -527,7 +528,62 @@ do
             }
             break;
         //case "9":
-        //case "10":
+        case "10":
+            {
+                Console.Write("Servis numarasını giriniz: ");
+                string servisNo = Console.ReadLine()?.Trim() ?? "";
+                if (string.IsNullOrWhiteSpace(servisNo))
+                {
+                    Console.WriteLine("Servis numarası boş olamaz");
+                    break;
+                }
+                if (!cihazBul.TryGetValue(servisNo, out Cihaz? cihaz))
+                {
+                    Console.Write("Cihaz bulunamadı");
+                    break;
+                }
+                if (cihaz.Durum == CihazDurumu.Onarildi || cihaz.Durum == CihazDurumu.Onarilamadi)
+                {
+                    bool bulunduMu = false;
+                    foreach (var mst in musteriler)
+                    {
+                        if (mst.MusteriNumarasi.ToUpper() == cihaz?.MusteriNumarasi?.ToUpper())
+                        {
+                            if (cihaz.Durum == CihazDurumu.Onarildi)
+                            {
+                                decimal ucret = cihaz.OnarimUcretiHesapla();
+
+                                Console.WriteLine($"Onarım ücreti: {ucret:F2}");
+                                if (!cihaz.DurumGuncelle(CihazDurumu.TeslimEdildi))
+                                {
+                                    Console.WriteLine("Cihaz durumu güncellenmedi");
+                                }
+                            }
+                            else
+                            {
+                                Console.WriteLine("cihaz onarılamadı, ücret alınmayacak");
+                                if (cihaz.DurumGuncelle(CihazDurumu.TeslimEdildi))
+                                {
+                                    Console.WriteLine("Cihaz müşteriye teslim edildi");
+                                }
+                            }
+                            mst.MusteriBilgisiGoster();
+                            bulunduMu = true;
+                            break;
+                        }
+                    }
+                    if (!bulunduMu)
+                    {
+                        Console.WriteLine("Müşteri bulunamadı");
+                        break;
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Cihaz durumu teslim edilmeye uygun değil");
+                }
+            }
+            break;
         case "11":
             {
                 foreach (var item in cihazlar)
@@ -562,13 +618,13 @@ do
             {
                 Console.Write("Müşteri numarasını giriniz: ");
                 string musteriNo = Console.ReadLine()?.Trim() ?? "";
-                if(string.IsNullOrWhiteSpace(musteriNo))
+                if (string.IsNullOrWhiteSpace(musteriNo))
                 {
                     Console.WriteLine("Müşteri numarası boş olamaz");
                     break;
                 }
                 bool bulduMu = false;
-                foreach(var mst in musteriler)
+                foreach (var mst in musteriler)
                 {
                     if (mst.MusteriNumarasi == musteriNo)
                     {
@@ -576,7 +632,7 @@ do
                         bulduMu = true;
                     }
                 }
-                if(!bulduMu)
+                if (!bulduMu)
                 {
                     Console.WriteLine("Müşteri bulunamadı");
                 }
@@ -586,13 +642,13 @@ do
             {
                 Console.Write("Teknisyen numarasını giriniz: ");
                 string teknisyenNo = Console.ReadLine()?.Trim() ?? "";
-                if(string.IsNullOrWhiteSpace(teknisyenNo))
+                if (string.IsNullOrWhiteSpace(teknisyenNo))
                 {
                     Console.WriteLine("Teknisyen numarası boş olamaz");
                     break;
                 }
                 Teknisyen? teknisyen = null;
-                if(teknisyenBul.TryGetValue(teknisyenNo,out teknisyen))
+                if (teknisyenBul.TryGetValue(teknisyenNo, out teknisyen))
                 {
                     teknisyen.TeknisyenBilgisiGoster();
                 }
@@ -604,18 +660,22 @@ do
             break;
         case "15":
             {
-                if(cihazlar.Count==0)
+                if (cihazlar.Count == 0)
                 {
                     Console.WriteLine("Kayıtlı cihaz bulunmamaktadır");
                     break;
                 }
-                foreach(var chz in cihazlar)
+                foreach (var chz in cihazlar)
                 {
                     chz.CihazBilgisiGoster();
                 }
             }
             break;
-        //case "16":
+        case "16":
+            {
+                Console.WriteLine(Rapor());
+            }
+            break;
         default:
             Console.WriteLine("Geçersiz seçim");
             break;
@@ -724,4 +784,84 @@ bool CihazKaydet(Cihaz cihaz)
         }
     }
     return true;
+}
+(int telefonSayisi, int bilgisayarSayisi, int tabletSayisi) CihazSayisiBul()
+{
+
+    int telefonSayisi = 0;
+    int bilgisayarSayisi = 0;
+    int tabletSayisi = 0;
+
+    foreach (var item in cihazlar)
+    {
+        if (item is Telefon telefon)
+            telefonSayisi++;
+        if (item is Bilgisayar bilgisayar)
+            bilgisayarSayisi++;
+        if (item is Tablet tablet)
+            tabletSayisi++;
+    }
+    return (telefonSayisi, bilgisayarSayisi, tabletSayisi);
+}
+(int incelemeBekleyen, int incelenmis, int onarimda, int onarilmis, int onarilamayan, int teslimEdilen) DurumaGoreCihazSayisi()
+{
+    int incelemeBekleyen = 0;
+    int incelenmis = 0;
+    int onarimda = 0;
+    int onarilmis = 0;
+    int onarilamayan = 0;
+    int teslimEdilen = 0;
+    foreach (var item in cihazlar)
+    {
+        if (item.Durum == CihazDurumu.IncelemeBekliyor)
+            incelemeBekleyen++;
+        if (item.Durum == CihazDurumu.Incelendi)
+            incelenmis++;
+        if (item.Durum == CihazDurumu.Onarimda)
+            onarimda++;
+        if (item.Durum == CihazDurumu.Onarilamadi)
+            onarilamayan++;
+        if (item.Durum == CihazDurumu.Onarildi)
+            onarilmis++;
+        if (item.Durum == CihazDurumu.TeslimEdildi)
+            teslimEdilen++;
+    }
+    return (incelemeBekleyen, incelenmis, onarimda, onarilmis, onarilamayan, teslimEdilen);
+}
+//decimal ToplamUcret()
+//{
+
+//}
+string Rapor()
+{
+    StringBuilder sb = new StringBuilder();
+    sb.AppendLine(new string('=', 40));
+    sb.AppendLine("TEKNİK SERVİS RAPORU");
+    sb.AppendLine(new string('=', 40));
+    sb.AppendLine($"Toplam müşteri sayısı  : {musteriler.Count}");
+    sb.AppendLine($"Toplam cihaz sayısı  : {cihazlar.Count}");
+    sb.AppendLine($"Toplam teknisyen sayısı  : {teknisyenler.Count}");
+    sb.AppendLine("");
+    sb.AppendLine($"Telefon sayısı: {CihazSayisiBul().telefonSayisi}");
+    sb.AppendLine($"Bilgisayar sayısı: {CihazSayisiBul().bilgisayarSayisi}");
+    sb.AppendLine($"Tablet sayısı: {CihazSayisiBul().tabletSayisi}");
+    sb.AppendLine("");
+    sb.AppendLine($"İncelenme bekleyen cihaz : {DurumaGoreCihazSayisi().incelemeBekleyen}");
+    sb.AppendLine($"İncelenmiş cihaz : {DurumaGoreCihazSayisi().incelenmis}");
+    sb.AppendLine($"Onarımda olan cihaz : {DurumaGoreCihazSayisi().onarimda}");
+    sb.AppendLine($"Onarılmış cihaz : {DurumaGoreCihazSayisi().onarilmis}");
+    sb.AppendLine($"Onarılamayan cihaz : {DurumaGoreCihazSayisi().onarilamayan}");
+    sb.AppendLine($"Teslim edilen cihaz : {DurumaGoreCihazSayisi().teslimEdilen}");
+    sb.AppendLine("");
+    sb.AppendLine("Toplam tahsil edilen ücret : ");
+    sb.AppendLine("Ortalama başarılı onarım : ");
+    sb.AppendLine("");
+    sb.AppendLine("En fazla cihazı olan müşteri : ");
+    sb.AppendLine("En başarılı teknisyen : ");
+    sb.AppendLine("En pahalı onarım :");
+    sb.AppendLine("");
+    sb.AppendLine(new string('=', 40));
+
+
+    return sb.ToString();
 }
