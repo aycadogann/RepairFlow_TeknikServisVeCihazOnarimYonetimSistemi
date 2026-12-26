@@ -558,7 +558,30 @@ do
 
             }
             break;
-        //case "13":
+        case "13":
+            {
+                Console.Write("Müşteri numarasını giriniz: ");
+                string musteriNo = Console.ReadLine()?.Trim() ?? "";
+                if(string.IsNullOrWhiteSpace(musteriNo))
+                {
+                    Console.WriteLine("Müşteri numarası boş olamaz");
+                    break;
+                }
+                bool bulduMu = false;
+                foreach(var mst in musteriler)
+                {
+                    if (mst.MusteriNumarasi == musteriNo)
+                    {
+                        mst.MusteriBilgisiGoster();
+                        bulduMu = true;
+                    }
+                }
+                if(!bulduMu)
+                {
+                    Console.WriteLine("Müşteri bulunamadı");
+                }
+            }
+            break;
         //case "14":
         //case "15":
         //case "16":
