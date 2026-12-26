@@ -528,7 +528,17 @@ do
             break;
         //case "9":
         //case "10":
-        //case "11":
+        case "11":
+            {
+                foreach(var item in cihazlar)
+                {
+                    if(item.Durum==CihazDurumu.Onarilamadi)
+                    {
+                        item.CihazBilgisiGoster();
+                    }
+                }
+            }
+            break;
         //case "12":
         //case "13":
         //case "14":
