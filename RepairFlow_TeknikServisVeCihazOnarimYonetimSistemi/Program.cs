@@ -492,8 +492,10 @@ do
                     {
                         if (cihaz.DurumGuncelle(CihazDurumu.Onarildi))
                         {
-                            Console.WriteLine("Cihaz başarılıyla onarıldı");
+                            cihaz.OnarimSonucu = CihazDurumu.Onarildi;
+                            cihaz.KesinlesenUcret=cihaz.OnarimUcretiHesapla();
                             teknisyen.TamamlananOnarimSayisi++;
+                            Console.WriteLine("Cihaz başarılıyla onarıldı");
                         }
                         else
                         {
@@ -512,6 +514,8 @@ do
                     {
                         if (cihaz.DurumGuncelle(CihazDurumu.Onarilamadi))
                         {
+                            cihaz.OnarimSonucu = CihazDurumu.Onarilamadi;
+                            cihaz.KesinlesenUcret = 0m;
                             Console.WriteLine("Cihaz onarılamadı");
                         }
                         else
@@ -551,20 +555,52 @@ do
                         {
                             if (cihaz.Durum == CihazDurumu.Onarildi)
                             {
-                                decimal ucret = cihaz.OnarimUcretiHesapla();
+                                decimal ucret = cihaz.KesinlesenUcret;
 
                                 Console.WriteLine($"Onarım ücreti: {ucret:F2}");
-                                if (!cihaz.DurumGuncelle(CihazDurumu.TeslimEdildi))
+                                Console.Write("Ödeme yapmak istiyor musunuz? (e/h): ");
+                                string odeme=Console.ReadLine()?.Trim() ??  "";
+                                if(string.IsNullOrWhiteSpace(odeme))
                                 {
-                                    Console.WriteLine("Cihaz durumu güncellenmedi");
+                                    Console.WriteLine("Ödeme seçimi boş olamaz");
+                                    break;
+                                }
+                                if(odeme.ToUpper()=="E")
+                                {
+                                    Console.WriteLine("Ödeme başarıyla gerçekleşti");
+                                    if(cihaz.DurumGuncelle(CihazDurumu.TeslimEdildi))
+                                    { 
+                                        cihaz.OdemeAlindiMi = true;
+                                        Console.WriteLine("Cihaz ödemesi teslim alındı");
+                                        Console.WriteLine("Cihaz müşteriye teslim edildi");
+                                    }
+                                    else
+                                    {
+                                        Console.WriteLine("Cihaz durumu güncellenmedi");
+                                    }
+                                }
+                                else if(odeme.ToUpper()=="H")
+                                {
+                                    Console.WriteLine("Ödeme yapılmadı. Cihaz teslim edilmedi");
+                                }
+                                else
+                                {
+                                    Console.WriteLine("Geçersiz seçim. Cihaz teslim edilmedi");
                                 }
                             }
                             else
                             {
-                                Console.WriteLine("cihaz onarılamadı, ücret alınmayacak");
+                                Console.WriteLine("Cihaz onarılamadı, ücret alınmayacak");
+                                cihaz.OnarimSonucu = CihazDurumu.Onarilamadi;
+                                cihaz.KesinlesenUcret = 0m;
+                                cihaz.OdemeAlindiMi = false;
                                 if (cihaz.DurumGuncelle(CihazDurumu.TeslimEdildi))
                                 {
                                     Console.WriteLine("Cihaz müşteriye teslim edildi");
+                                }
+                                else
+                                {
+                                    Console.WriteLine("Cihaz durumu güncellenmedi");
                                 }
                             }
                             mst.MusteriBilgisiGoster();
@@ -828,10 +864,14 @@ bool CihazKaydet(Cihaz cihaz)
     }
     return (incelemeBekleyen, incelenmis, onarimda, onarilmis, onarilamayan, teslimEdilen);
 }
-//decimal ToplamUcret()
-//{
 
-//}
+int OrtalamaBasariliOnarim()
+{
+    if(cihazlar.Count == 0)
+        return 0;
+
+}
+
 string Rapor()
 {
     StringBuilder sb = new StringBuilder();

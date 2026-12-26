@@ -18,6 +18,9 @@ public abstract class Cihaz : IOnarilabilir
     public string? MusteriNumarasi { get; set; }
     public string? TeknisyenNumarasi { get; set; }
     public string? ArizaAciklamasi { get; set; }
+    public CihazDurumu? OnarimSonucu { get; set; }
+    public decimal KesinlesenUcret { get; set; }
+    public bool OdemeAlindiMi { get; set; }
     public int ArizaSeviyesi
     {
         get => arizaSeviyesi;
